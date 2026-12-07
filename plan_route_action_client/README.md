@@ -76,7 +76,7 @@ ros2 service call /plan_route_action_client/request_route plan_route_action_clie
 
 The route passes through waypoints 1 and 2, stops at waypoint 3 without an extra wait, and waits five seconds at waypoint 4 before repeating.
 
-In `MODE_LOOP`, trailing `-1` waypoints lead into the next lap. With at least two waypoints and all waits set to `-1`, the client extends the route at the configured progress threshold (60% by default).
+In `MODE_LOOP`, trailing `-1` waypoints lead into the next lap. With at least two waypoints and all waits set to `-1`, the client extends the route at `continuous_planning_replanning_proportion`.
 
 </details>
 
