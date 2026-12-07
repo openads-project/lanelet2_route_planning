@@ -1,6 +1,7 @@
 # Saved WGS84 routes use waypoint strings: "latitude, longitude[, wait_time_s]".
-# Use -1 for pass-through points. The last waypoint must be a stop unless
-# Continuous planning is enabled and the route has at least two waypoints.
+# Use -2 to exclude a lanelet and -1 for pass-through waypoints.
+# The last regular waypoint must be a stop unless Continuous planning is
+# enabled and the route has at least two regular waypoints.
 routes:
   campus-clockwise:
     - "50.787806, 6.046532, -1"
@@ -11,6 +12,10 @@ routes:
     - "50.781861, 6.045306, -1"
     - "50.785249, 6.043658, -1"
     - "50.787603, 6.045532"
+    - "50.786940, 6.045943, -2"
+    - "50.786937, 6.045893, -2"
+    - "50.782124, 6.045751, -2"
+    - "50.782124, 6.045711, -2"
   campus-counterclockwise:
     - "50.787646, 6.045551, -1"
     - "50.785070, 6.043616, -1"
@@ -19,4 +24,8 @@ routes:
     - "50.780065, 6.050708, -1"
     - "50.787037, 6.050578, -1"
     - "50.787717, 6.049355, -1"
-    - "50.787837, 6.046556"    
+    - "50.787837, 6.046556"
+    - "50.786940, 6.045943, -2"
+    - "50.786937, 6.045893, -2"
+    - "50.782124, 6.045751, -2"
+    - "50.782124, 6.045711, -2"
