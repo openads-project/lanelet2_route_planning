@@ -298,12 +298,11 @@ void PlanRouteActionClient::setup() {
       this->add_on_set_parameters_callback(std::bind(&PlanRouteActionClient::parametersCallback, this, std::placeholders::_1));
 
   global_route_subscriber_ = this->create_subscription<route_planning_msgs::msg::Route>(
-      "/planning/lanelet2_route_planning/global_route", 1,
-      std::bind(&PlanRouteActionClient::globalRouteCallback, this, std::placeholders::_1));
+      "~/global_route", 1, std::bind(&PlanRouteActionClient::globalRouteCallback, this, std::placeholders::_1));
   RCLCPP_INFO(this->get_logger(), "Subscribed to '%s'", global_route_subscriber_->get_topic_name());
 
   // action client
-  action_client_ = rclcpp_action::create_client<PlanRoute>(this, "/planning/lanelet2_route_planning/plan_route");
+  action_client_ = rclcpp_action::create_client<PlanRoute>(this, "~/plan_route");
 
   request_route_service_ = this->create_service<srv::RequestRoute>(
       "~/request_route",

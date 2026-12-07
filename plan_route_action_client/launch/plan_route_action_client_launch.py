@@ -16,12 +16,8 @@ def generate_launch_description():
     """Generate a launch description for plan_route_action_client."""
 
     remappable_topics = [
-        DeclareLaunchArgument(
-            "global_route_topic", default_value="/planning/lanelet2_route_planning/global_route", description="global route topic"
-        ),
-        DeclareLaunchArgument(
-            "plan_route_action", default_value="/planning/lanelet2_route_planning/plan_route", description="route planning action"
-        ),
+        DeclareLaunchArgument("global_route_topic", default_value="~/global_route", description="global route topic"),
+        DeclareLaunchArgument("plan_route_action", default_value="~/plan_route", description="route planning action"),
         DeclareLaunchArgument("request_route_service", default_value="~/request_route", description="route request service"),
         DeclareLaunchArgument("cancel_route_service", default_value="~/cancel_route", description="route cancellation service"),
     ]

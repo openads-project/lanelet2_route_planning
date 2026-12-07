@@ -89,7 +89,7 @@ In `MODE_LOOP`, trailing `-1` waypoints lead into the next lap. With at least tw
 ```mermaid
 flowchart LR
     NODE("plan_route_action_client")
-    S0:::hidden -->|/planning/lanelet2_route_planning/global_route| NODE
+    S0:::hidden -->|~/global_route| NODE
     SS0:::hidden o--o|~/request_route| NODE
     SS1:::hidden o--o|~/cancel_route| NODE
     classDef hidden display: none;
@@ -99,7 +99,7 @@ flowchart LR
 
 | Topic | Type | Description |
 | --- | --- | --- |
-| `/planning/lanelet2_route_planning/global_route` | `route_planning_msgs/msg/Route` | complete route used to detect passed waypoints |
+| `~/global_route` | `route_planning_msgs/msg/Route` | global route topic |
 
 #### Service Servers
 
@@ -112,7 +112,7 @@ flowchart LR
 
 | Action | Type | Description |
 | --- | --- | --- |
-| `/planning/lanelet2_route_planning/plan_route` | `route_planning_msgs/action/PlanRoute` | plans route to destination |
+| `~/plan_route` | `route_planning_msgs/action/PlanRoute` | plans route to destination |
 
 #### Parameters
 
@@ -127,8 +127,8 @@ flowchart LR
 
 | Argument | Default | Description |
 | --- | --- | --- |
-| `global_route_topic` | `"/planning/lanelet2_route_planning/global_route"` | global route topic |
-| `plan_route_action` | `"/planning/lanelet2_route_planning/plan_route"` | route planning action |
+| `global_route_topic` | `"~/global_route"` | global route topic |
+| `plan_route_action` | `"~/plan_route"` | route planning action |
 | `request_route_service` | `"~/request_route"` | route request service |
 | `cancel_route_service` | `"~/cancel_route"` | route cancellation service |
 | `name` | `"plan_route_action_client"` | node name |
