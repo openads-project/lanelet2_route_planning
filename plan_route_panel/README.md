@@ -15,7 +15,7 @@ Select one mode from the dropdown:
 | Mode | Primary button | Behavior |
 | --- | --- | --- |
 | **Waypoints** | **Plan Route** | Uses `plan_route_action_client/srv/RequestRoute` with `MODE_ROUTE`, or `MODE_LOOP` when **Continuous planning** is enabled. |
-| **Random Destination** | **Plan Route** | Uses the same `RequestRoute` service with `MODE_RANDOM`, or `MODE_RANDOM_CONTINUOUS` when **Continuous planning** is enabled. |
+| **Random Destination** | **Plan Route** | Uses the same `RequestRoute` service with `MODE_RANDOM`, or `MODE_RANDOM_CONTINUOUS` when **Continuous planning** is enabled. Continuous random planning sends the next goal after the current action finishes. The waypoint replanning threshold does not apply. |
 
 **Cancel Route** calls `~/cancel_route` to cancel all goals on the action server. If a route request is still pending, the panel waits for its response before sending the cancel request. This keeps the two requests in order. Automatic planning stops on acceptance. Rejected route or cancel requests appear in the detail field while the panel continues monitoring the current route.
 
@@ -38,8 +38,7 @@ Use `latitude, longitude[, wait_time_s]` or `{latitude, longitude, wait_time_s}`
 
 | Setting | Purpose |
 | --- | --- |
-| **LL2 Map Server Name** | Read-only display of the client's `ll2_map_server_name` parameter. |
-| **Action Client Node** | Node whose `get_parameters`, `request_route`, and `cancel_route` services the panel uses. |
+| **Action Client Node** | Node whose `request_route` and `cancel_route` services the panel uses. |
 | **Status Action** | Base name of the `PlanRoute` action. The panel derives `/_action/status`, `/_action/feedback`, and `/_action/get_result` from it. |
 
 RViz saves the endpoint settings. Service requests remain pending after a timeout to preserve their order. The action status does not identify the sending client, so the panel may display a goal from another client on the same server.

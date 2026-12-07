@@ -12,7 +12,6 @@ find_package(geographic_msgs REQUIRED)
 find_package(plan_route_action_client REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(rcl_interfaces REQUIRED)
 find_package(route_planning_msgs REQUIRED)
 find_package(rviz_common REQUIRED)
 find_package(std_srvs REQUIRED)
@@ -31,7 +30,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 )
 target_link_libraries(${PROJECT_NAME} Qt5::Widgets yaml-cpp)
 ament_target_dependencies(${PROJECT_NAME}
-  ament_index_cpp action_msgs geographic_msgs plan_route_action_client pluginlib rclcpp rcl_interfaces route_planning_msgs
+  ament_index_cpp action_msgs geographic_msgs plan_route_action_client pluginlib rclcpp route_planning_msgs
   rviz_common std_srvs
 )
 
@@ -44,7 +43,7 @@ install(TARGETS ${PROJECT_NAME}
 install(DIRECTORY include/ DESTINATION include)
 install(DIRECTORY config/ DESTINATION share/${PROJECT_NAME}/config)
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
-ament_export_dependencies(ament_index_cpp action_msgs geographic_msgs plan_route_action_client pluginlib rclcpp rcl_interfaces route_planning_msgs
+ament_export_dependencies(ament_index_cpp action_msgs geographic_msgs plan_route_action_client pluginlib rclcpp route_planning_msgs
   rviz_common std_srvs)
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

@@ -544,7 +544,13 @@ void Lanelet2RoutePlanning::actionExecute(
     bool is_close_to_destination = (distance_to_destination <= destination_distance_threshold_);
     bool has_traveled_sufficient_distance =
         (action_feedback_->distance_traveled >= required_traveled_distance_proportion_ * total_route_distance);
-    has_reached_destination = (is_close_to_destination && has_traveled_sufficient_distance);
+    // Opposite endpoint rounding can leave one sample interval even when ego is already at the goal.
+    const auto& route = latest_full_route_msg_;
+    const bool at_start_of_short_route = goal_handle->get_goal()->intermediate_destinations.empty() &&
+                                         !route.route_elements.empty() &&
+                                         route.current_route_element_idx == route.starting_route_element_idx &&
+                                         route.destination_route_element_idx <= route.starting_route_element_idx + 1;
+    has_reached_destination = is_close_to_destination && (has_traveled_sufficient_distance || at_start_of_short_route);
 
     // publish feedback
     goal_handle->publish_feedback(action_feedback_);
@@ -778,7 +784,6 @@ void Lanelet2RoutePlanning::buildGlobalRouteMessage() {
 
   // optionally align route endpoints with the reference line
   if (project_destination_to_reference_line_) {
-    starting_point_ = toRos(projectPointToLineString(toEigen(starting_point_), shortest_path_centerline_3d));
     for (auto& destination : intermediate_destinations_) {
       destination = toRos(projectPointToLineString(toEigen(destination), shortest_path_centerline_3d));
     }
@@ -788,9 +793,9 @@ void Lanelet2RoutePlanning::buildGlobalRouteMessage() {
   route_msg.intermediate_destinations = intermediate_destinations_;
   // locate the route endpoints and current position in the complete route
   route_msg.starting_route_element_idx =
-      matchPointToLineString(shortest_path_centerline, toEigen2d(starting_point_), 0, true, true);
-  route_msg.current_route_element_idx = matchPointToLineString(shortest_path_centerline, toEigen2d(egoPosition(latest_ego_data_)),
-                                                               route_msg.starting_route_element_idx, true, true);
+      indexOfLineStringPointClosestToPoint(shortest_path_centerline, toEigen2d(starting_point_), true, true);
+  // The route starts at the ego position. Use the same sample as the initial progress reference.
+  route_msg.current_route_element_idx = route_msg.starting_route_element_idx;
   route_msg.destination_route_element_idx =
       indexOfLineStringPointClosestToPoint(shortest_path_centerline, toEigen2d(destination_), true, false);
 

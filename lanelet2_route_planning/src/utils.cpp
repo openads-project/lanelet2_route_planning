@@ -1424,8 +1424,7 @@ double distanceTraveled(const route_planning_msgs::msg::Route& route) {
   }
   double to_current = route.route_elements[route.current_route_element_idx].s;
   double ahead_of_starting_point = route.route_elements[route.starting_route_element_idx].s;
-  double traveled = to_current - ahead_of_starting_point;
-  return traveled;
+  return std::max(0.0, to_current - ahead_of_starting_point);
 }
 
 double distanceRemaining(const route_planning_msgs::msg::Route& route) {
