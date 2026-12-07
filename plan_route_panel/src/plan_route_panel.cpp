@@ -133,7 +133,6 @@ std::vector<Waypoint> readRoute(const std::string& name) {
     waypoints.push_back(waypoint);
   }
   if (waypoints.empty()) throw std::runtime_error("Selected route is empty");
-  if (waypoints.back().wait_time_s < 0.0) throw std::runtime_error("Last waypoint must be a stop");
   return waypoints;
 }
 

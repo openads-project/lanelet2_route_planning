@@ -74,7 +74,9 @@ ros2 service call /plan_route_action_client/request_route plan_route_action_clie
   }'
 ```
 
-The route passes through waypoints 1 and 2, stops at waypoint 3 without an extra wait, and waits five seconds at waypoint 4 before repeating. Where applicable, the default replanning threshold is 60% route progress. Replanning preserves stops and wait times.
+The route passes through waypoints 1 and 2, stops at waypoint 3 without an extra wait, and waits five seconds at waypoint 4 before repeating.
+
+In `MODE_LOOP`, trailing `-1` waypoints lead into the next lap. With at least two waypoints and all waits set to `-1`, the client extends the route at the configured progress threshold (60% by default).
 
 </details>
 
@@ -111,4 +113,4 @@ flowchart LR
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `ll2_map_server_name` | `string` | `"ll2_map_server"` | Name of lanelet2_map_server node |
-| `continuous_planning_replanning_proportion` | `float` | `0.6` | Traveled route proportion at which continuous waypoint replanning starts |
+| `continuous_planning_replanning_proportion` | `float` | `0.6` | Traveled route proportion at which pass-through loop replanning starts |
