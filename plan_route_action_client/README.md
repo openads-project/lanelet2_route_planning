@@ -22,6 +22,12 @@ Waypoint requests require matching WGS84 `waypoints` and `wait_times`; random mo
 
 The client starts idle. Both parameters are loaded at startup; the replanning proportion can also be changed through ROS parameters.
 
+Start the client on its own with:
+
+```bash
+ros2 launch plan_route_action_client plan_route_action_client_launch.py
+```
+
 **CLI examples**
 
 <details>
@@ -114,3 +120,19 @@ flowchart LR
 | --- | --- | --- | --- |
 | `ll2_map_server_name` | `string` | `"ll2_map_server"` | Name of lanelet2_map_server node |
 | `continuous_planning_replanning_proportion` | `float` | `0.6` | Traveled route proportion at which pass-through loop replanning starts |
+
+## Launch Files
+
+### [`plan_route_action_client_launch.py`](launch/plan_route_action_client_launch.py)
+
+| Argument | Default | Description |
+| --- | --- | --- |
+| `global_route_topic` | `"/planning/lanelet2_route_planning/global_route"` | global route topic |
+| `plan_route_action` | `"/planning/lanelet2_route_planning/plan_route"` | route planning action |
+| `request_route_service` | `"~/request_route"` | route request service |
+| `cancel_route_service` | `"~/cancel_route"` | route cancellation service |
+| `name` | `"plan_route_action_client"` | node name |
+| `namespace` | `""` | node namespace |
+| `params` | `os.path.join(get_package_share_directory("plan_route_action_client"), "config", "params.yml")` | path to parameter file |
+| `log_level` | `"info"` | ROS logging level (debug, info, warn, error, fatal) |
+| `use_sim_time` | `"false"` | use simulation clock |
