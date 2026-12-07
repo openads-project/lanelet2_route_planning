@@ -782,22 +782,47 @@ void Lanelet2RoutePlanning::buildGlobalRouteMessage() {
                                                                  speedLimit(lanelet, point)));
   }
 
-  // optionally align route endpoints with the reference line
-  if (project_destination_to_reference_line_) {
-    for (auto& destination : intermediate_destinations_) {
-      destination = toRos(projectPointToLineString(toEigen(destination), shortest_path_centerline_3d));
+  const auto start_position = toEigen2d(starting_point_);
+  size_t start_idx_on_centerline = indexOfLineStringPointClosestToPoint(shortest_path_centerline, start_position, true, true);
+  size_t destination_search_start = 0;
+  if (!intermediate_destinations_.empty() && !shortest_path_centerline.empty()) {
+    // At a loop closure, the closest sample to ego can lie on the return leg.
+    const size_t first_via_idx =
+        indexOfLineStringPointClosestToPoint(shortest_path_centerline, toEigen2d(intermediate_destinations_.front()));
+    if (start_idx_on_centerline > first_via_idx) {
+      const std::vector<Eigen::Vector2d> start_centerline(shortest_path_centerline.begin(),
+                                                          shortest_path_centerline.begin() + first_via_idx + 1);
+      start_idx_on_centerline = indexOfLineStringPointClosestToPoint(start_centerline, start_position, true, true);
     }
-    destination_ = toRos(projectPointToLineString(toEigen(destination_), shortest_path_centerline_3d));
+    destination_search_start = first_via_idx;
+    for (size_t i = 1; i < intermediate_destinations_.size(); ++i) {
+      destination_search_start = indexOfLineStringPointClosestToPoint(
+          shortest_path_centerline, toEigen2d(intermediate_destinations_[i]), false, true, destination_search_start);
+    }
+  }
+
+  route_msg.starting_route_element_idx = start_idx_on_centerline;
+  // The route starts at the ego position. Use the same sample as the initial progress reference.
+  route_msg.current_route_element_idx = route_msg.starting_route_element_idx;
+
+  if (project_destination_to_reference_line_ && !shortest_path_centerline_3d.empty()) {
+    for (auto& intermediate : intermediate_destinations_) {
+      intermediate = toRos(projectPointToLineString(toEigen(intermediate), shortest_path_centerline_3d));
+    }
+    if (destination_search_start == 0) {
+      destination_ = toRos(projectPointToLineString(toEigen(destination_), shortest_path_centerline_3d));
+    } else {
+      const std::vector<Eigen::Vector3d> destination_centerline(shortest_path_centerline_3d.begin() + destination_search_start,
+                                                                shortest_path_centerline_3d.end());
+      destination_ =
+          toRos(destination_centerline.size() == 1 ? destination_centerline.front()
+                                                   : projectPointToLineString(toEigen(destination_), destination_centerline));
+    }
   }
   route_msg.destination = destination_;
   route_msg.intermediate_destinations = intermediate_destinations_;
-  // locate the route endpoints and current position in the complete route
-  route_msg.starting_route_element_idx =
-      indexOfLineStringPointClosestToPoint(shortest_path_centerline, toEigen2d(starting_point_), true, true);
-  // The route starts at the ego position. Use the same sample as the initial progress reference.
-  route_msg.current_route_element_idx = route_msg.starting_route_element_idx;
-  route_msg.destination_route_element_idx =
-      indexOfLineStringPointClosestToPoint(shortest_path_centerline, toEigen2d(destination_), true, false);
+  route_msg.destination_route_element_idx = indexOfLineStringPointClosestToPoint(
+      shortest_path_centerline, toEigen2d(destination_), true, false, destination_search_start);
 
   has_enriched_route_ = false;
   latest_route_msg_ = route_planning_msgs::msg::Route();
