@@ -586,6 +586,22 @@ void Lanelet2RoutePlanning::actionExecute(
   }
 }
 
+std::optional<geometry_msgs::msg::Point> Lanelet2RoutePlanning::transformRoutePointToMap(
+    const geometry_msgs::msg::PointStamped& point, const char* description) {
+  if (point.header.frame_id == ll2_interface_->map_frame_id_) return point.point;
+  try {
+    return tf_buffer_->transform(point, ll2_interface_->map_frame_id_, tf2::durationFromSec(transform_timeout_)).point;
+  } catch (const tf2::TransformException& ex) {
+    std::stringstream ss;
+    ss << "Could not transform " << description << " from frame '" << point.header.frame_id << "' to frame '"
+       << ll2_interface_->map_frame_id_ << "': " << ex.what();
+    RCLCPP_ERROR_STREAM(this->get_logger(), ss.str());
+    std::scoped_lock lock(health_kv_mutex_);
+    health_kv_["latest_error"] = ss.str();
+    return std::nullopt;
+  }
+}
+
 bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& destination,
                                       const std::vector<geometry_msgs::msg::PointStamped>& intermediate_destinations,
                                       const std::vector<geometry_msgs::msg::PointStamped>& excluded_points) {
@@ -594,29 +610,13 @@ bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& de
     return false;
   }
 
-  const auto pointInMap = [this](const geometry_msgs::msg::PointStamped& point,
-                                 const char* description) -> std::optional<geometry_msgs::msg::Point> {
-    if (point.header.frame_id == ll2_interface_->map_frame_id_) return point.point;
-    try {
-      return tf_buffer_->transform(point, ll2_interface_->map_frame_id_, tf2::durationFromSec(transform_timeout_)).point;
-    } catch (const tf2::TransformException& ex) {
-      std::stringstream ss;
-      ss << "Could not transform " << description << " from frame '" << point.header.frame_id << "' to frame '"
-         << ll2_interface_->map_frame_id_ << "': " << ex.what();
-      RCLCPP_ERROR_STREAM(this->get_logger(), ss.str());
-      std::scoped_lock lock(health_kv_mutex_);
-      health_kv_["latest_error"] = ss.str();
-      return std::nullopt;
-    }
-  };
-
-  const auto destination_in_map = pointInMap(destination, "destination");
+  const auto destination_in_map = transformRoutePointToMap(destination, "destination");
   if (!destination_in_map) return false;
   const auto& destination_map = *destination_in_map;
 
   std::vector<geometry_msgs::msg::Point> intermediate_destinations_map;
   for (const auto& intermediate : intermediate_destinations) {
-    const auto point = pointInMap(intermediate, "intermediate destination");
+    const auto point = transformRoutePointToMap(intermediate, "intermediate destination");
     if (!point) return false;
     intermediate_destinations_map.push_back(*point);
   }
@@ -625,7 +625,7 @@ bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& de
   const auto traffic_rules = getTrafficRules();
   std::unordered_set<lanelet::Id> excluded_lanelets;
   for (const auto& excluded : excluded_points) {
-    const auto point = pointInMap(excluded, "excluded point");
+    const auto point = transformRoutePointToMap(excluded, "excluded point");
     if (!point) return false;
     const auto position = toEigen2d(*point);
     const auto lane = position.allFinite() ? laneletAtPoint(position, map) : std::nullopt;
@@ -708,9 +708,15 @@ bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& de
 
   lanelet::routing::RoutingGraphUPtr filtered_graph;
   if (!excluded_lanelets.empty()) {
+    bool intermediate_excluded = false;
+    for (const auto& lane : intermediate_destination_lls) {
+      if (excluded_lanelets.count(lane.id()) != 0U) {
+        intermediate_excluded = true;
+        break;
+      }
+    }
     if (excluded_lanelets.count(ego_ll.id()) != 0U || excluded_lanelets.count(destination_ll.id()) != 0U ||
-        std::any_of(intermediate_destination_lls.begin(), intermediate_destination_lls.end(),
-                    [&excluded_lanelets](const auto& lane) { return excluded_lanelets.count(lane.id()) != 0U; })) {
+        intermediate_excluded) {
       RCLCPP_ERROR(this->get_logger(), "An excluded lanelet contains the vehicle, a waypoint, or the destination");
       return false;
     }

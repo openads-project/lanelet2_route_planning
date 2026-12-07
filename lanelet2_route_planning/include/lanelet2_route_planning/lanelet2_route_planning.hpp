@@ -187,6 +187,15 @@ class Lanelet2RoutePlanning : public rclcpp::Node {
   void actionExecute(const std::shared_ptr<rclcpp_action::ServerGoalHandle<route_planning_msgs::action::PlanRoute>> goal_handle);
 
   /**
+   * @brief Transforms a route point into the Lanelet2 map frame.
+   * @param[in] point route point in the source frame
+   * @param[in] description point type used in error messages
+   * @return the transformed point, or no value if the transform failed
+   */
+  std::optional<geometry_msgs::msg::Point> transformRoutePointToMap(const geometry_msgs::msg::PointStamped& point,
+                                                                    const char* description);
+
+  /**
    * @brief Plans a lanelet route to the destination
    *
    * Planned lanelet route is stored in latest_route_.
