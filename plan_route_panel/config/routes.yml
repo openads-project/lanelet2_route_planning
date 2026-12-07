@@ -1,14 +1,22 @@
 # Saved WGS84 routes use waypoint strings: "latitude, longitude[, wait_time_s]".
-# A negative wait time marks an intermediate destination. The final waypoint
-# must be a stop (nonnegative wait time, or no wait time).
+# Use -1 for pass-through points. The last waypoint must be a stop unless
+# Continuous planning is enabled and the route has at least two waypoints.
 routes:
   campus-clockwise:
-    - "50.787524, 6.050095, -1"
-    - "50.779794, 6.050634, -1"
-    - "50.784935, 6.043669, -1"
-    - "50.787801, 6.046555"
+    - "50.787806, 6.046532, -1"
+    - "50.787533, 6.050081, -1"
+    - "50.786962, 6.050529, -1"
+    - "50.779854, 6.050631, -1"
+    - "50.779640, 6.050225, -1"
+    - "50.781861, 6.045306, -1"
+    - "50.785249, 6.043658, -1"
+    - "50.787603, 6.045532"
   campus-counterclockwise:
-    - "50.787574, 6.050111, -1"
-    - "50.779797, 6.050720, -1"
-    - "50.784933, 6.043621, -1"
-    - "50.787832, 6.046550"
+    - "50.787646, 6.045551, -1"
+    - "50.785070, 6.043616, -1"
+    - "50.781798, 6.045306, -1"
+    - "50.779622, 6.050081, -1"
+    - "50.780065, 6.050708, -1"
+    - "50.787037, 6.050578, -1"
+    - "50.787717, 6.049355, -1"
+    - "50.787837, 6.046556"    
