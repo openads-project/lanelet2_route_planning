@@ -192,10 +192,13 @@ class Lanelet2RoutePlanning : public rclcpp::Node {
    * Planned lanelet route is stored in latest_route_.
    *
    * @param[in] destination destination
+   * @param[in] intermediate_destinations points the route must pass through
+   * @param[in] excluded_points points whose lanelets the route must avoid
    * @return whether route planning was successful
    */
   bool planRoute(const geometry_msgs::msg::PointStamped& destination,
-                 const std::vector<geometry_msgs::msg::PointStamped>& intermediate_destinations = {});
+                 const std::vector<geometry_msgs::msg::PointStamped>& intermediate_destinations,
+                 const std::vector<geometry_msgs::msg::PointStamped>& excluded_points);
 
   /**
    * @brief Builds a global ROS route message from the latest planned lanelet route
@@ -310,6 +313,9 @@ class Lanelet2RoutePlanning : public rclcpp::Node {
    * @brief Vehicle graph for ego routing and priority traffic on the current map
    */
   ParticipantRoutingGraph vehicle_routing_graph_;
+
+  /** @brief Vehicle routing graph without the exclusions of the currently planned route. */
+  lanelet::routing::RoutingGraphUPtr filtered_route_graph_;
 
   /**
    * @brief Additional bicycle routing graph used only for priority-traffic traversal

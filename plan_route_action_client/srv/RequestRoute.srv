@@ -15,9 +15,10 @@ uint8 mode
 geographic_msgs/GeoPoint[] waypoints
 
 # Wait time per waypoint in seconds (must have the same length as waypoints):
+# -2: Exclude the lanelet at this point from all legs of the waypoint route.
 # -1: Intermediate destination (no stop)
 # >=0: Destination with waiting time
-# The final waypoint must have a nonnegative wait time, except in MODE_LOOP with at least two waypoints.
+# The final non-excluded waypoint must have a nonnegative wait time, except in MODE_LOOP with at least two waypoints.
 float32[] wait_times
 
 ---

@@ -133,6 +133,7 @@ void PlanRouteActionClient::clearRoute() {
   waypoints_.clear();
   waypoint_wait_times_.clear();
   waypoint_altitudes_.clear();
+  excluded_points_.clear();
   next_waypoint_idx_ = 0;
   auto_planning_resume_time_s_ = 0.0;
   has_active_waypoint_ = false;
@@ -223,6 +224,7 @@ bool PlanRouteActionClient::requestRoute(const srv::RequestRoute::Request& route
       message = "Unknown route planning mode.";
       return false;
   }
+  std::vector<geometry_msgs::msg::PointStamped> excluded_points;
   if (!random) {
     if (route_request.waypoints.empty()) {
       message = "Waypoints must be nonempty.";
@@ -232,6 +234,8 @@ bool PlanRouteActionClient::requestRoute(const srv::RequestRoute::Request& route
       message = "Waypoints and wait times must be arrays of equal length.";
       return false;
     }
+    size_t waypoint_count = 0;
+    float final_wait = 0.0F;
     for (size_t idx = 0; idx < route_request.waypoints.size(); ++idx) {
       const auto& point = route_request.waypoints[idx];
       const auto wait = route_request.wait_times[idx];
@@ -240,23 +244,40 @@ bool PlanRouteActionClient::requestRoute(const srv::RequestRoute::Request& route
         message = "Waypoint " + std::to_string(idx) + " has invalid WGS84 coordinates.";
         return false;
       }
+      if (!std::isfinite(wait) || (wait < 0.0F && wait != -1.0F && wait != -2.0F)) {
+        message = "Wait times must be -2 (excluded lanelet), -1 (intermediate waypoint), or finite and nonnegative.";
+        return false;
+      }
+      if (wait != -2.0F) {
+        ++waypoint_count;
+        final_wait = wait;
+      }
       if (const auto projector = ll2_interface_->getProjectorPtr()) {
         try {
           const auto projected = projector->forward({point.latitude, point.longitude, point.altitude});
           if (!std::isfinite(projected.x()) || !std::isfinite(projected.y()) || !std::isfinite(projected.z())) {
             throw std::invalid_argument("Nonfinite map coordinates");
           }
+          if (wait == -2.0F) {
+            geometry_msgs::msg::PointStamped excluded;
+            excluded.header.frame_id = ll2_interface_->map_frame_id_;
+            excluded.header.stamp = this->now();
+            excluded.point.x = projected.x();
+            excluded.point.y = projected.y();
+            excluded.point.z = projected.z();
+            excluded_points.push_back(excluded);
+          }
         } catch (const std::exception& e) {
           message = "Cannot project waypoint " + std::to_string(idx) + ": " + e.what();
           return false;
         }
       }
-      if (!std::isfinite(wait) || (wait < 0.0F && wait != -1.0F)) {
-        message = "Wait times must be -1 (intermediate waypoint) or finite and nonnegative.";
-        return false;
-      }
     }
-    if (route_request.wait_times.back() < 0.0F && (!continuous || route_request.wait_times.size() < 2)) {
+    if (waypoint_count == 0) {
+      message = "A route needs at least one waypoint other than an exclusion.";
+      return false;
+    }
+    if (final_wait < 0.0F && (!continuous || waypoint_count < 2)) {
       message = "A final pass-through waypoint requires continuous planning and at least two waypoints.";
       return false;
     }
@@ -280,11 +301,15 @@ bool PlanRouteActionClient::requestRoute(const srv::RequestRoute::Request& route
   enable_random_destination_ = random;
   enable_continuous_planning_ = continuous;
   if (!random) {
-    for (const auto& point : route_request.waypoints) {
+    for (size_t idx = 0; idx < route_request.waypoints.size(); ++idx) {
+      const auto wait = route_request.wait_times[idx];
+      if (wait == -2.0F) continue;
+      const auto& point = route_request.waypoints[idx];
       waypoints_.emplace_back(point.latitude, point.longitude);
       waypoint_altitudes_.push_back(point.altitude);
+      waypoint_wait_times_.push_back(wait);
     }
-    waypoint_wait_times_.assign(route_request.wait_times.begin(), route_request.wait_times.end());
+    excluded_points_ = std::move(excluded_points);
   }
   route_execution_active_ = true;
   auto_planning_timer_->reset();
@@ -540,6 +565,7 @@ void PlanRouteActionClient::sendGoal(const geometry_msgs::msg::PoseStamped::Shar
   goal.destination.header = msg->header;
   goal.destination.point = msg->pose.position;
   goal.intermediate_destinations = intermediate_destinations;
+  goal.excluded_points = excluded_points_;
 
   // send goal
   auto send_goal_options = rclcpp_action::Client<PlanRoute>::SendGoalOptions();
@@ -565,6 +591,11 @@ void PlanRouteActionClient::goalResponseCallback(const GoalHandlePlanRoute::Shar
       pending_route_waypoint_indices_.clear();
       continuous_replanning_pending_ = false;
       replaced_goal_id_.reset();
+      return;
+    }
+    if (!excluded_points_.empty()) {
+      // Retrying a rejected constrained goal may repeat the same failed route search.
+      stopRoute();
       return;
     }
     if (has_active_waypoint_ && !active_route_waypoint_indices_.empty()) {

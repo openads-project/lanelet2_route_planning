@@ -32,7 +32,7 @@ routes:
     - "50.787801, 6.046555"
 ```
 
-Use `latitude, longitude[, wait_time_s]` or `{latitude, longitude, wait_time_s}`. Each waypoint defaults to a wait time of `0` if omitted. Use `-1` for a pass-through waypoint. The final wait time must be nonnegative unless **Continuous planning** is enabled and the route has at least two waypoints. **Plan Route** reloads route contents. Restart RViz after changing route names.
+Use `latitude, longitude[, wait_time_s]` or `{latitude, longitude, wait_time_s}`. Each waypoint defaults to a wait time of `0` if omitted. Use `-1` for a pass-through waypoint and `-2` to exclude the lanelet at that point from the whole route. The last regular waypoint must have a nonnegative wait time unless **Continuous planning** is enabled and the route has at least two regular waypoints. **Plan Route** reloads route contents. Restart RViz after changing route names.
 
 **Settings and ROS connections**
 

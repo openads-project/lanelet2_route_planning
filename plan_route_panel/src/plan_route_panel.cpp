@@ -126,7 +126,7 @@ std::vector<Waypoint> readRoute(const std::string& name) {
     }
     if (!std::isfinite(waypoint.latitude) || !std::isfinite(waypoint.longitude) || !std::isfinite(waypoint.wait_time_s) ||
         std::abs(waypoint.latitude) > 90.0 || std::abs(waypoint.longitude) > 180.0 ||
-        (waypoint.wait_time_s < 0.0 && waypoint.wait_time_s != -1.0) ||
+        (waypoint.wait_time_s < 0.0 && waypoint.wait_time_s != -1.0 && waypoint.wait_time_s != -2.0) ||
         !std::isfinite(static_cast<float>(waypoint.wait_time_s))) {
       throw std::runtime_error("Route contains an invalid waypoint");
     }
