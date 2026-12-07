@@ -450,7 +450,7 @@ rclcpp_action::GoalResponse Lanelet2RoutePlanning::actionHandleGoal(
 
   // plan route
   auto t0 = std::chrono::steady_clock::now();
-  bool success = this->planRoute(destination, intermediate_destinations, goal->excluded_points);
+  bool success = this->planRoute(destination, intermediate_destinations, goal->excluded_destinations);
   auto t1 = std::chrono::steady_clock::now();
   auto dt = std::chrono::duration_cast<std::chrono::duration<double>>(t1 - t0).count();
   if (!success) {
@@ -604,7 +604,7 @@ std::optional<geometry_msgs::msg::Point> Lanelet2RoutePlanning::transformRoutePo
 
 bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& destination,
                                       const std::vector<geometry_msgs::msg::PointStamped>& intermediate_destinations,
-                                      const std::vector<geometry_msgs::msg::PointStamped>& excluded_points) {
+                                      const std::vector<geometry_msgs::msg::PointStamped>& excluded_destinations) {
   if (!this->checkMap(false)) {
     RCLCPP_ERROR(this->get_logger(), "Cannot plan route, map not loaded by '%s'", ll2_map_server_name_.c_str());
     return false;
@@ -624,13 +624,13 @@ bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& de
   const auto map = ll2_interface_->getMapPtr();
   const auto traffic_rules = getTrafficRules();
   std::unordered_set<lanelet::Id> excluded_lanelets;
-  for (const auto& excluded : excluded_points) {
-    const auto point = transformRoutePointToMap(excluded, "excluded point");
+  for (const auto& excluded : excluded_destinations) {
+    const auto point = transformRoutePointToMap(excluded, "excluded destination");
     if (!point) return false;
     const auto position = toEigen2d(*point);
     const auto lane = position.allFinite() ? laneletAtPoint(position, map) : std::nullopt;
     if (!lane) {
-      RCLCPP_ERROR(this->get_logger(), "Could not match an excluded point to a lanelet");
+      RCLCPP_ERROR(this->get_logger(), "Could not match an excluded destination to a lanelet");
       return false;
     }
     excluded_lanelets.insert(lane->id());

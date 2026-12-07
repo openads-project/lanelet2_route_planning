@@ -202,12 +202,12 @@ class Lanelet2RoutePlanning : public rclcpp::Node {
    *
    * @param[in] destination destination
    * @param[in] intermediate_destinations points the route must pass through
-   * @param[in] excluded_points points whose lanelets the route must avoid
+   * @param[in] excluded_destinations points whose lanelets the route must avoid
    * @return whether route planning was successful
    */
   bool planRoute(const geometry_msgs::msg::PointStamped& destination,
                  const std::vector<geometry_msgs::msg::PointStamped>& intermediate_destinations,
-                 const std::vector<geometry_msgs::msg::PointStamped>& excluded_points);
+                 const std::vector<geometry_msgs::msg::PointStamped>& excluded_destinations);
 
   /**
    * @brief Builds a global ROS route message from the latest planned lanelet route

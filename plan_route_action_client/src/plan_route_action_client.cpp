@@ -133,7 +133,7 @@ void PlanRouteActionClient::clearRoute() {
   waypoints_.clear();
   waypoint_wait_times_.clear();
   waypoint_altitudes_.clear();
-  excluded_points_.clear();
+  excluded_destinations_.clear();
   next_waypoint_idx_ = 0;
   auto_planning_resume_time_s_ = 0.0;
   has_active_waypoint_ = false;
@@ -224,7 +224,7 @@ bool PlanRouteActionClient::requestRoute(const srv::RequestRoute::Request& route
       message = "Unknown route planning mode.";
       return false;
   }
-  std::vector<geometry_msgs::msg::PointStamped> excluded_points;
+  std::vector<geometry_msgs::msg::PointStamped> excluded_destinations;
   if (!random) {
     if (route_request.waypoints.empty()) {
       message = "Waypoints must be nonempty.";
@@ -265,7 +265,7 @@ bool PlanRouteActionClient::requestRoute(const srv::RequestRoute::Request& route
             excluded.point.x = projected.x();
             excluded.point.y = projected.y();
             excluded.point.z = projected.z();
-            excluded_points.push_back(excluded);
+            excluded_destinations.push_back(excluded);
           }
         } catch (const std::exception& e) {
           message = "Cannot project waypoint " + std::to_string(idx) + ": " + e.what();
@@ -309,7 +309,7 @@ bool PlanRouteActionClient::requestRoute(const srv::RequestRoute::Request& route
       waypoint_altitudes_.push_back(point.altitude);
       waypoint_wait_times_.push_back(wait);
     }
-    excluded_points_ = std::move(excluded_points);
+    excluded_destinations_ = std::move(excluded_destinations);
   }
   route_execution_active_ = true;
   auto_planning_timer_->reset();
@@ -565,7 +565,7 @@ void PlanRouteActionClient::sendGoal(const geometry_msgs::msg::PoseStamped::Shar
   goal.destination.header = msg->header;
   goal.destination.point = msg->pose.position;
   goal.intermediate_destinations = intermediate_destinations;
-  goal.excluded_points = excluded_points_;
+  goal.excluded_destinations = excluded_destinations_;
 
   // send goal
   auto send_goal_options = rclcpp_action::Client<PlanRoute>::SendGoalOptions();
@@ -593,7 +593,7 @@ void PlanRouteActionClient::goalResponseCallback(const GoalHandlePlanRoute::Shar
       replaced_goal_id_.reset();
       return;
     }
-    if (!excluded_points_.empty()) {
+    if (!excluded_destinations_.empty()) {
       // Retrying a rejected constrained goal may repeat the same failed route search.
       stopRoute();
       return;
