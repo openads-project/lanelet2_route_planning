@@ -593,11 +593,6 @@ void PlanRouteActionClient::goalResponseCallback(const GoalHandlePlanRoute::Shar
       replaced_goal_id_.reset();
       return;
     }
-    if (!excluded_destinations_.empty()) {
-      // Retrying a rejected constrained goal may repeat the same failed route search.
-      stopRoute();
-      return;
-    }
     if (has_active_waypoint_ && !active_route_waypoint_indices_.empty()) {
       next_waypoint_idx_ = active_route_waypoint_indices_.front();
     }
