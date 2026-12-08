@@ -78,16 +78,15 @@ std::optional<lanelet::routing::Route> getRoute(const lanelet::routing::RoutingG
 size_t indexOfLineStringPointClosestToPoint(const std::vector<Eigen::Vector2d>& line_string,
                                             const Eigen::Vector2d& point,
                                             const bool consider_order,
-                                            const bool behind,
-                                            const size_t first_idx) {
+                                            const bool behind) {
   if (line_string.empty()) {
     return 0;
   }
 
-  const size_t search_start = std::min(first_idx, line_string.size() - 1);
-  size_t idx_closest = search_start;
+  // loop over all points in line string to find closest one to given point
+  size_t idx_closest = 0;
   double min_distance = std::numeric_limits<double>::infinity();
-  for (size_t i = search_start; i < line_string.size(); ++i) {
+  for (size_t i = 0; i < line_string.size(); ++i) {
     double distance = (line_string[i] - point).norm();
     if (distance < min_distance) {
       min_distance = distance;
@@ -100,7 +99,7 @@ size_t indexOfLineStringPointClosestToPoint(const std::vector<Eigen::Vector2d>& 
     idx_closest = considerOrderForPointMatchedToLineString(line_string, point, idx_closest, behind);
   }
 
-  return std::max(search_start, idx_closest);
+  return idx_closest;
 }
 
 size_t matchPointToLineString(const std::vector<Eigen::Vector2d>& line_string,

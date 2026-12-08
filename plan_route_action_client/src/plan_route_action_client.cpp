@@ -654,11 +654,8 @@ void PlanRouteActionClient::feedbackCallback(GoalHandlePlanRoute::SharedPtr goal
   const auto first_unpassed = std::find_if(waypoint_route_indices.begin(), waypoint_route_indices.end(),
                                            [this](size_t idx) { return idx >= latest_global_route_.current_route_element_idx; });
   const size_t first_unpassed_idx = static_cast<size_t>(std::distance(waypoint_route_indices.begin(), first_unpassed));
-  if (first_unpassed == waypoint_route_indices.end()) {
-    return;
-  }
-  // With no point passed, extend a full lap once. Wait for progress before extending it again.
-  if (first_unpassed_idx == 0 && active_route_waypoints_.size() > waypoints_.size()) {
+  // Replan only after passing an intermediate waypoint.
+  if (first_unpassed == waypoint_route_indices.end() || first_unpassed_idx == 0) {
     return;
   }
 
@@ -673,9 +670,7 @@ void PlanRouteActionClient::feedbackCallback(GoalHandlePlanRoute::SharedPtr goal
   if (first_waypoint_idx >= waypoints_.size()) {
     return;
   }
-  // Keep the remaining points and at least one point beyond the provisional destination.
-  const size_t waypoint_count = std::max(waypoints_.size(), active_route_waypoints_.size() - first_unpassed_idx + 1);
-  for (size_t offset = 0; offset < waypoint_count; ++offset) {
+  for (size_t offset = 0; offset < waypoints_.size(); ++offset) {
     const size_t waypoint_idx = (first_waypoint_idx + offset) % waypoints_.size();
     lanelet::GPSPoint gps_waypoint;
     gps_waypoint.lat = waypoints_[waypoint_idx].first;

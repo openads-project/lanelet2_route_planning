@@ -68,14 +68,12 @@ LocalRouteWindow extractLocalRouteWindow(const route_planning_msgs::msg::Route& 
  * @param[in] point other point
  * @param[in] consider_order whether to consider the order of points in the line string
  * @param[in] behind whether to consider points behind (or ahead of) the given point
- * @param[in] first_idx first point to consider
  * @return index of closest point
  */
 size_t indexOfLineStringPointClosestToPoint(const std::vector<Eigen::Vector2d>& line_string,
                                             const Eigen::Vector2d& point,
                                             const bool consider_order = false,
-                                            const bool behind = true,
-                                            size_t first_idx = 0);
+                                            const bool behind = true);
 
 /**
  * @brief Finds the index of a point in a line string that is locally closest to another point.
