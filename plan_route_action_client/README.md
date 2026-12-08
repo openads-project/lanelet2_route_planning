@@ -22,6 +22,12 @@ Waypoint requests require matching WGS84 `waypoints` and `wait_times`; random mo
 
 The client starts idle. Both parameters are loaded at startup; the replanning proportion can also be changed through ROS parameters.
 
+Start the client on its own with:
+
+```bash
+ros2 launch plan_route_action_client plan_route_action_client_launch.py
+```
+
 **CLI examples**
 
 <details>
@@ -74,14 +80,16 @@ ros2 service call /plan_route_action_client/request_route plan_route_action_clie
   }'
 ```
 
-The route passes through waypoints 1 and 2, stops at waypoint 3 without an extra wait, and waits five seconds at waypoint 4 before repeating. Where applicable, the default replanning threshold is 60% route progress. Replanning preserves stops and wait times.
+The route passes through waypoints 1 and 2, stops at waypoint 3 without an extra wait, and waits five seconds at waypoint 4 before repeating.
+
+In `MODE_LOOP`, trailing `-1` waypoints lead into the next lap. With at least two waypoints and all waits set to `-1`, the client extends the route at `continuous_planning_replanning_proportion`.
 
 </details>
 
 ```mermaid
 flowchart LR
     NODE("plan_route_action_client")
-    S0:::hidden -->|/planning/lanelet2_route_planning/global_route| NODE
+    S0:::hidden -->|~/global_route| NODE
     SS0:::hidden o--o|~/request_route| NODE
     SS1:::hidden o--o|~/cancel_route| NODE
     classDef hidden display: none;
@@ -91,7 +99,7 @@ flowchart LR
 
 | Topic | Type | Description |
 | --- | --- | --- |
-| `/planning/lanelet2_route_planning/global_route` | `route_planning_msgs/msg/Route` | complete route used to detect passed waypoints |
+| `~/global_route` | `route_planning_msgs/msg/Route` | global route topic |
 
 #### Service Servers
 
@@ -104,11 +112,27 @@ flowchart LR
 
 | Action | Type | Description |
 | --- | --- | --- |
-| `/planning/lanelet2_route_planning/plan_route` | `route_planning_msgs/action/PlanRoute` | plans route to destination |
+| `~/plan_route` | `route_planning_msgs/action/PlanRoute` | plans route to destination |
 
 #### Parameters
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `ll2_map_server_name` | `string` | `"ll2_map_server"` | Name of lanelet2_map_server node |
-| `continuous_planning_replanning_proportion` | `float` | `0.6` | Traveled route proportion at which continuous waypoint replanning starts |
+| `continuous_planning_replanning_proportion` | `float` | `0.6` | Traveled route proportion at which pass-through loop replanning starts |
+
+## Launch Files
+
+### [`plan_route_action_client_launch.py`](launch/plan_route_action_client_launch.py)
+
+| Argument | Default | Description |
+| --- | --- | --- |
+| `global_route_topic` | `"~/global_route"` | global route topic |
+| `plan_route_action` | `"~/plan_route"` | route planning action |
+| `request_route_service` | `"~/request_route"` | route request service |
+| `cancel_route_service` | `"~/cancel_route"` | route cancellation service |
+| `name` | `"plan_route_action_client"` | node name |
+| `namespace` | `""` | node namespace |
+| `params` | `os.path.join(get_package_share_directory("plan_route_action_client"), "config", "params.yml")` | path to parameter file |
+| `log_level` | `"info"` | ROS logging level (debug, info, warn, error, fatal) |
+| `use_sim_time` | `"false"` | use simulation clock |

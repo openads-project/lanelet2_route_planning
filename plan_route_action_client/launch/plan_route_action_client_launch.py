@@ -13,23 +13,21 @@ from launch_ros.actions import Node, SetParameter
 
 
 def generate_launch_description():
-    """Generate a launch description for lanelet2_route_planning plus plan_route_action_client."""
+    """Generate a launch description for plan_route_action_client."""
 
     remappable_topics = [
-        DeclareLaunchArgument("ego_data_topic", default_value="~/ego_data", description="ego data topic"),
-        DeclareLaunchArgument("route_topic", default_value="~/route", description="topic of enriched-only route"),
-        DeclareLaunchArgument(
-            "global_route_topic", default_value="~/global_route", description="topic of non-enriched global route"
-        ),
-        DeclareLaunchArgument("diagnostics_topic", default_value="/diagnostics", description="diagnostics topic"),
+        DeclareLaunchArgument("global_route_topic", default_value="~/global_route", description="global route topic"),
+        DeclareLaunchArgument("plan_route_action", default_value="~/plan_route", description="route planning action"),
+        DeclareLaunchArgument("request_route_service", default_value="~/request_route", description="route request service"),
+        DeclareLaunchArgument("cancel_route_service", default_value="~/cancel_route", description="route cancellation service"),
     ]
 
     args = [
-        DeclareLaunchArgument("name", default_value="lanelet2_route_planning", description="node name"),
+        DeclareLaunchArgument("name", default_value="plan_route_action_client", description="node name"),
         DeclareLaunchArgument("namespace", default_value="", description="node namespace"),
         DeclareLaunchArgument(
             "params",
-            default_value=os.path.join(get_package_share_directory("lanelet2_route_planning"), "config", "params.yml"),
+            default_value=os.path.join(get_package_share_directory("plan_route_action_client"), "config", "params.yml"),
             description="path to parameter file",
         ),
         DeclareLaunchArgument(
@@ -41,8 +39,8 @@ def generate_launch_description():
 
     nodes = [
         Node(
-            package="lanelet2_route_planning",
-            executable="lanelet2_route_planning",
+            package="plan_route_action_client",
+            executable="plan_route_action_client",
             namespace=LaunchConfiguration("namespace"),
             name=LaunchConfiguration("name"),
             parameters=[LaunchConfiguration("params")],
@@ -50,18 +48,7 @@ def generate_launch_description():
             remappings=[(la.default_value[0].text, LaunchConfiguration(la.name)) for la in remappable_topics],
             output="screen",
             emulate_tty=True,
-        ),
-        Node(
-            package="plan_route_action_client",
-            executable="plan_route_action_client",
-            namespace=LaunchConfiguration("namespace"),
-            name="plan_route_action_client",
-            parameters=[LaunchConfiguration("params")],
-            arguments=["--ros-args", "--log-level", LaunchConfiguration("log_level")],
-            remappings=[(la.default_value[0].text, LaunchConfiguration(la.name)) for la in remappable_topics],
-            output="screen",
-            emulate_tty=True,
-        ),
+        )
     ]
 
     return LaunchDescription(

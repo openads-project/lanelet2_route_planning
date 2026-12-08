@@ -15,7 +15,6 @@
 #include <QWidget>
 #include <action_msgs/msg/goal_status_array.hpp>
 #include <plan_route_action_client/srv/request_route.hpp>
-#include <rcl_interfaces/srv/get_parameters.hpp>
 #include <rclcpp/rclcpp.hpp>
 #include <route_planning_msgs/action/plan_route.hpp>
 #include <rviz_common/panel.hpp>
@@ -84,7 +83,7 @@ class PlanRoutePanel : public rviz_common::Panel {
   Q_DISABLE_COPY_MOVE(PlanRoutePanel)
 
   /**
-   * @brief Creates route and parameter query service clients for the configured node
+   * @brief Creates route and cancellation service clients for the configured node
    */
   void connectToClient();
 
@@ -92,11 +91,6 @@ class PlanRoutePanel : public rviz_common::Panel {
    * @brief Subscribes to action status and feedback and creates a result client
    */
   void connectToAction();
-
-  /**
-   * @brief Reads the map server name from the client
-   */
-  void refreshParameters();
 
   /**
    * @brief Sends a route service request and reports completion on the Qt thread
@@ -183,7 +177,6 @@ class PlanRoutePanel : public rviz_common::Panel {
   std::string clientName() const;
 
   rclcpp::Node::SharedPtr node_;
-  rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedPtr get_client_;
 
   /**
    * @brief Client for requesting saved routes and random planning modes
@@ -208,7 +201,6 @@ class PlanRoutePanel : public rviz_common::Panel {
   QProgressBar* progress_;
   QPushButton* plan_button_;
   QPushButton* cancel_button_;
-  QLineEdit* map_server_name_;
   QLineEdit* client_name_;
   QLineEdit* action_name_;
 
@@ -244,7 +236,6 @@ class PlanRoutePanel : public rviz_common::Panel {
   int remaining_goals_ = 0;
   std::string connected_client_name_;
   std::string connected_action_name_;
-  bool client_ready_ = false;
 };
 
 }  // namespace plan_route_panel

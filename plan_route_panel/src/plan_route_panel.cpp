@@ -29,7 +29,6 @@
 #include <QVBoxLayout>
 #include <ament_index_cpp/get_package_share_directory.hpp>
 #include <pluginlib/class_list_macros.hpp>
-#include <rcl_interfaces/msg/parameter_type.hpp>
 #include <rviz_common/display_context.hpp>
 #include <rviz_common/ros_integration/ros_node_abstraction_iface.hpp>
 
@@ -134,7 +133,6 @@ std::vector<Waypoint> readRoute(const std::string& name) {
     waypoints.push_back(waypoint);
   }
   if (waypoints.empty()) throw std::runtime_error("Selected route is empty");
-  if (waypoints.back().wait_time_s < 0.0) throw std::runtime_error("Last waypoint must be a stop");
   return waypoints;
 }
 
@@ -203,12 +201,8 @@ PlanRoutePanel::PlanRoutePanel(QWidget* parent)
   auto* settings = new QWidget(content);
   auto* settings_form = new QFormLayout(settings);
   settings_form->setContentsMargins(0, 0, 0, 0);
-  map_server_name_ = new QLineEdit("ll2_map_server", settings);
   client_name_ = new QLineEdit("/plan_route_action_client", settings);
   action_name_ = new QLineEdit(kActionName, settings);
-  map_server_name_->setReadOnly(true);
-  map_server_name_->setToolTip(tr("Configured by the action client's ll2_map_server_name startup parameter."));
-  settings_form->addRow(tr("LL2 Map Server Name"), map_server_name_);
   settings_form->addRow(tr("Action Client Node"), client_name_);
   settings_form->addRow(tr("Status Action"), action_name_);
   settings->hide();
@@ -231,7 +225,6 @@ PlanRoutePanel::PlanRoutePanel(QWidget* parent)
   connect(cancel_button_, &QPushButton::clicked, this, [this] { cancelRoute(); });
   connect(client_name_, &QLineEdit::editingFinished, this, [this] {
     connectToClient();
-    refreshParameters();
     Q_EMIT configChanged();
   });
   connect(action_name_, &QLineEdit::editingFinished, this, [this] {
@@ -257,8 +250,7 @@ void PlanRoutePanel::customEvent(QEvent* event) {
 
 void PlanRoutePanel::load(const rviz_common::Config& config) {
   rviz_common::Panel::load(config);
-  const std::array<std::pair<const char*, QLineEdit*>, 3> fields{{
-      {"LL2 Map Server Name", map_server_name_},
+  const std::array<std::pair<const char*, QLineEdit*>, 2> fields{{
       {"Action Client Node", client_name_},
       {"Status Action", action_name_},
   }};
@@ -269,14 +261,12 @@ void PlanRoutePanel::load(const rviz_common::Config& config) {
   if (node_) {
     connectToAction();
     connectToClient();
-    refreshParameters();
   }
 }
 
 void PlanRoutePanel::save(rviz_common::Config config) const {
   rviz_common::Panel::save(config);
-  const std::array<std::pair<const char*, QLineEdit*>, 3> fields{{
-      {"LL2 Map Server Name", map_server_name_},
+  const std::array<std::pair<const char*, QLineEdit*>, 2> fields{{
       {"Action Client Node", client_name_},
       {"Status Action", action_name_},
   }};
@@ -292,18 +282,6 @@ void PlanRoutePanel::onInitialize() {
   node_ = abstraction->get_raw_node();
   connectToAction();
   connectToClient();
-  refreshParameters();
-  // The panel owns the timer through its QObject parent.
-  auto* retry_timer = new QTimer(this);  // NOLINT(cppcoreguidelines-owning-memory)
-  connect(retry_timer, &QTimer::timeout, this, [this] {
-    if (!get_client_) return;
-    if (!get_client_->service_is_ready()) {
-      client_ready_ = false;
-    } else if (!client_ready_) {
-      refreshParameters();
-    }
-  });
-  retry_timer->start(1000);
   updatePlanButton();
   cancel_button_->setEnabled(true);
 }
@@ -355,7 +333,6 @@ void PlanRoutePanel::connectToClient() {
   if (!node_) return;
   const auto name = clientName();
   if (name.empty()) {
-    get_client_.reset();
     request_client_.reset();
     cancel_client_.reset();
     ++request_generation_;
@@ -363,57 +340,17 @@ void PlanRoutePanel::connectToClient() {
     cancel_after_request_ = false;
     updatePlanButton();
     connected_client_name_.clear();
-    client_ready_ = false;
     showStatus(tr("Failed"), tr("Enter the action client node name."));
     return;
   }
-  if (name == connected_client_name_ && get_client_ && request_client_ && cancel_client_) return;
+  if (name == connected_client_name_ && request_client_ && cancel_client_) return;
   ++request_generation_;
   service_request_pending_ = false;
   cancel_after_request_ = false;
   updatePlanButton();
-  client_ready_ = false;
-  get_client_ = node_->create_client<rcl_interfaces::srv::GetParameters>(name + "/get_parameters");
   request_client_ = node_->create_client<plan_route_action_client::srv::RequestRoute>(name + "/request_route");
   cancel_client_ = node_->create_client<std_srvs::srv::Trigger>(name + "/cancel_route");
   connected_client_name_ = name;
-}
-
-void PlanRoutePanel::refreshParameters() {
-  if (!get_client_ || !get_client_->service_is_ready()) {
-    client_ready_ = false;
-    showStatus(tr("Idle"), tr("Action client parameter service is not available."));
-    return;
-  }
-  client_ready_ = true;
-  const auto requested_client = clientName();
-  const auto generation = request_generation_;
-  auto request = std::make_shared<rcl_interfaces::srv::GetParameters::Request>();
-  request->names = {"ll2_map_server_name"};
-  const std::weak_ptr<CallbackBridge> weak_bridge = callback_bridge_;
-  get_client_->async_send_request(request, [weak_bridge, requested_client,
-                                            generation](rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedFuture future) {
-    try {
-      const auto values = future.get()->values;
-      postToPanel(weak_bridge, [values, requested_client, generation](PlanRoutePanel* panel) {
-        // Ignore replies from a client that was selected before the request completed.
-        if (panel->clientName() != requested_client || panel->request_generation_ != generation || values.size() != 1) return;
-        if (values[0].type == rcl_interfaces::msg::ParameterType::PARAMETER_STRING) {
-          panel->map_server_name_->setText(QString::fromStdString(values[0].string_value));
-        }
-        if (!panel->awaiting_goal_ && panel->tracked_goal_id_.empty()) {
-          panel->showStatus(QObject::tr("Idle"), QObject::tr("Loaded parameters from action client."));
-        }
-      });
-    } catch (const std::exception& e) {
-      const QString error = QString::fromUtf8(e.what());
-      postToPanel(weak_bridge, [error, requested_client, generation](PlanRoutePanel* panel) {
-        if (panel->clientName() != requested_client || panel->request_generation_ != generation) return;
-        panel->client_ready_ = false;
-        panel->showStatus(QObject::tr("Failed"), error);
-      });
-    }
-  });
 }
 
 template <typename Service>
@@ -588,8 +525,6 @@ void PlanRoutePanel::cancelRoute() {
     awaiting_goal_ = false;
     continuous_run_ = false;
     remaining_goals_ = 0;
-    if (mode_->currentIndex() == kRandomMode) mode_->setCurrentIndex(kWaypointsMode);
-    continuous_planning_->setChecked(false);
     // A terminal status/result may have arrived before this service response.
     if (terminal_status_received_) return;
     showStatus(tracked_goal_id_.empty() ? tr("Cancel requested") : tr("Canceling"),
@@ -749,6 +684,11 @@ void PlanRoutePanel::updateFeedback(const std::string& goal_id,
     requestResult(goal_id);
   }
   if (tracked_goal_id_ != goal_id || terminal_status_received_) return;
+  const double traveled = feedback.distance_traveled;
+  const double total = traveled + feedback.distance_remaining;
+  const double progress = std::isfinite(total) && total > 0.0 ? std::clamp(traveled / total, 0.0, 1.0) : 0.0;
+  progress_->setRange(0, 100);
+  progress_->setValue(static_cast<int>(std::lround(100.0 * progress)));
   const double remaining_s = feedback.time_remaining.sec + feedback.time_remaining.nanosec * 1e-9;
   showStatus(cancel_requested_ ? tr("Canceling") : tr("Running"),
              tr("Distance: %1 m traveled, %2 m remaining · Time remaining: %3 s")

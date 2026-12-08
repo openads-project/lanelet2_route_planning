@@ -22,8 +22,8 @@ namespace plan_route_action_client {
 PlanRouteActionClient::PlanRouteActionClient() : Node("plan_route_action_client") {
   this->declareAndLoadParameter("ll2_map_server_name", ll2_map_server_name_, "Name of lanelet2_map_server node", false);
   this->declareAndLoadParameter("continuous_planning_replanning_proportion", continuous_planning_replanning_proportion_,
-                                "Traveled route proportion at which continuous "
-                                "waypoint replanning starts",
+                                "Traveled route proportion at which pass-through "
+                                "loop replanning starts",
                                 true, false, false, 0.0, 1.0, 0.01);
   this->setup();
 }
@@ -256,8 +256,8 @@ bool PlanRouteActionClient::requestRoute(const srv::RequestRoute::Request& route
         return false;
       }
     }
-    if (route_request.wait_times.back() < 0.0F) {
-      message = "The final waypoint must be a destination.";
+    if (route_request.wait_times.back() < 0.0F && (!continuous || route_request.wait_times.size() < 2)) {
+      message = "A final pass-through waypoint requires continuous planning and at least two waypoints.";
       return false;
     }
   }
@@ -298,12 +298,11 @@ void PlanRouteActionClient::setup() {
       this->add_on_set_parameters_callback(std::bind(&PlanRouteActionClient::parametersCallback, this, std::placeholders::_1));
 
   global_route_subscriber_ = this->create_subscription<route_planning_msgs::msg::Route>(
-      "/planning/lanelet2_route_planning/global_route", 1,
-      std::bind(&PlanRouteActionClient::globalRouteCallback, this, std::placeholders::_1));
+      "~/global_route", 1, std::bind(&PlanRouteActionClient::globalRouteCallback, this, std::placeholders::_1));
   RCLCPP_INFO(this->get_logger(), "Subscribed to '%s'", global_route_subscriber_->get_topic_name());
 
   // action client
-  action_client_ = rclcpp_action::create_client<PlanRoute>(this, "/planning/lanelet2_route_planning/plan_route");
+  action_client_ = rclcpp_action::create_client<PlanRoute>(this, "~/plan_route");
 
   request_route_service_ = this->create_service<srv::RequestRoute>(
       "~/request_route",
@@ -384,6 +383,8 @@ void PlanRouteActionClient::planToNextWaypoint() {
     return;
   }
 
+  const bool pass_through_loop =
+      std::all_of(waypoint_wait_times_.begin(), waypoint_wait_times_.end(), [](double wait) { return wait < 0.0; });
   size_t checked_waypoints = 0;
   while (checked_waypoints < waypoints_.size()) {
     const size_t waypoint_idx = next_waypoint_idx_;
@@ -412,7 +413,9 @@ void PlanRouteActionClient::planToNextWaypoint() {
     waypoint_point.point.y = map_waypoint.y();
     waypoint_point.point.z = 0.0;
 
-    if (wait_time_s < 0.0) {
+    // PlanRoute needs a destination, so use the last point of this pass as a provisional goal.
+    const bool provisional_destination = pass_through_loop && checked_waypoints + 1 == waypoints_.size();
+    if (wait_time_s < 0.0 && !provisional_destination) {
       RCLCPP_INFO(this->get_logger(), "Adding intermediate waypoint (%.6f, %.6f)", waypoint.first, waypoint.second);
       intermediate_destinations.push_back(waypoint_point);
       route_waypoints.push_back(waypoint_point);
@@ -582,6 +585,8 @@ void PlanRouteActionClient::goalResponseCallback(const GoalHandlePlanRoute::Shar
       active_route_waypoint_indices_ = std::move(pending_route_waypoint_indices_);
       next_waypoint_idx_ = active_route_waypoint_indices_.back() + 1;
       active_waypoint_wait_time_s_ = waypoint_wait_times_[active_route_waypoint_indices_.back()];
+      // The previous global route used a different provisional destination.
+      latest_global_route_ = route_planning_msgs::msg::Route();
       continuous_replanning_pending_ = false;
     }
   }
@@ -602,8 +607,8 @@ void PlanRouteActionClient::feedbackCallback(GoalHandlePlanRoute::SharedPtr goal
     return;
   }
 
-  if (!enable_continuous_planning_ || !has_active_waypoint_ || active_route_waypoints_.size() < 2 ||
-      continuous_replanning_pending_ || distance_total <= 0.0 ||
+  if (!enable_continuous_planning_ || !has_active_waypoint_ || active_waypoint_wait_time_s_ >= 0.0 ||
+      active_route_waypoints_.size() < 2 || continuous_replanning_pending_ || distance_total <= 0.0 ||
       distance_traveled / distance_total < continuous_planning_replanning_proportion_ || waypoints_.empty() ||
       waypoint_wait_times_.size() != waypoints_.size() ||
       active_route_waypoints_.size() != active_route_waypoint_indices_.size() || latest_global_route_.route_elements.empty() ||
@@ -617,6 +622,10 @@ void PlanRouteActionClient::feedbackCallback(GoalHandlePlanRoute::SharedPtr goal
   std::vector<size_t> waypoint_route_indices;
   size_t search_start = 0;
   for (const auto& waypoint : active_route_waypoints_) {
+    if (waypoint_route_indices.size() + 1 == active_route_waypoints_.size()) {
+      waypoint_route_indices.push_back(latest_global_route_.route_elements.size() - 1);
+      break;
+    }
     double min_squared_distance = std::numeric_limits<double>::max();
     size_t closest_idx = search_start;
     for (size_t idx = search_start; idx < latest_global_route_.route_elements.size(); ++idx) {
@@ -645,8 +654,7 @@ void PlanRouteActionClient::feedbackCallback(GoalHandlePlanRoute::SharedPtr goal
   const auto first_unpassed = std::find_if(waypoint_route_indices.begin(), waypoint_route_indices.end(),
                                            [this](size_t idx) { return idx >= latest_global_route_.current_route_element_idx; });
   const size_t first_unpassed_idx = static_cast<size_t>(std::distance(waypoint_route_indices.begin(), first_unpassed));
-  // Replan only after passing an intermediate waypoint. Keep the destination
-  // unchanged and avoid repeatedly replacing a goal on its final approach.
+  // Replan only after passing an intermediate waypoint.
   if (first_unpassed == waypoint_route_indices.end() || first_unpassed_idx == 0) {
     return;
   }
@@ -688,16 +696,6 @@ void PlanRouteActionClient::feedbackCallback(GoalHandlePlanRoute::SharedPtr goal
     waypoint_point.point.z = 0.0;
     rotated_waypoints.push_back(waypoint_point);
     rotated_waypoint_indices.push_back(waypoint_idx);
-
-    if (waypoint_wait_times_[waypoint_idx] >= 0.0) {
-      break;
-    }
-  }
-
-  // Never rotate across a required stop or turn an intermediate waypoint into a goal.
-  if (rotated_waypoint_indices.back() != active_route_waypoint_indices_.back() ||
-      waypoint_wait_times_[rotated_waypoint_indices.back()] < 0.0) {
-    return;
   }
 
   auto goal_pose = std::make_shared<geometry_msgs::msg::PoseStamped>();
@@ -706,7 +704,7 @@ void PlanRouteActionClient::feedbackCallback(GoalHandlePlanRoute::SharedPtr goal
   std::vector<geometry_msgs::msg::PointStamped> intermediate_destinations(rotated_waypoints.begin(), rotated_waypoints.end() - 1);
 
   RCLCPP_INFO(this->get_logger(),
-              "Route progress reached %.0f%%, replanning to the same destination after "
+              "Route progress reached %.0f%%, replanning to a new provisional destination after "
               "%ld passed intermediate waypoint(s)",
               100.0 * continuous_planning_replanning_proportion_, first_unpassed_idx);
   pending_route_waypoints_ = rotated_waypoints;
@@ -728,10 +726,7 @@ void PlanRouteActionClient::resultCallback(const GoalHandlePlanRoute::WrappedRes
     return;
   }
   const bool destination_reached = result.code == rclcpp_action::ResultCode::SUCCEEDED && result.result->destination_reached;
-  // The previous goal may confirm arrival while its replacement is being accepted.
-  const bool replaced_destination_reached =
-      has_active_waypoint_ && destination_reached && replaced_goal_id_.has_value() && result.goal_id == replaced_goal_id_.value();
-  if (active_goal_id_ != result.goal_id && !replaced_destination_reached) {
+  if (active_goal_id_ != result.goal_id) {
     return;
   }
 
@@ -761,8 +756,7 @@ void PlanRouteActionClient::resultCallback(const GoalHandlePlanRoute::WrappedRes
       next_waypoint_idx_ = active_route_waypoint_indices_.front();
       RCLCPP_WARN(this->get_logger(), "Destination not reached; stopping automatic waypoint planning");
     }
-    // Replanning goals share this destination. Discard the replacement and
-    // cancel any remaining goals before advancing or starting the wait time.
+    // Discard any pending replacement before advancing or starting the wait time.
     for (const auto& handle : goal_handles_) {
       cancelOwnedGoal(handle);
     }

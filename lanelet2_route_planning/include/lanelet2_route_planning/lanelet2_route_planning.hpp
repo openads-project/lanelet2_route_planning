@@ -344,6 +344,11 @@ class Lanelet2RoutePlanning : public rclcpp::Node {
   std::vector<geometry_msgs::msg::Point> intermediate_destinations_;
 
   /**
+   * @brief Lanelets of the intermediate destinations, in the order the route visits them
+   */
+  std::vector<lanelet::ConstLanelet> intermediate_destination_lls_;
+
+  /**
    * @brief Latest planned lanelet route
    */
   lanelet::routing::Route latest_route_;

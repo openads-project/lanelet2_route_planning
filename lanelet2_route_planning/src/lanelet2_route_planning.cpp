@@ -542,8 +542,9 @@ void Lanelet2RoutePlanning::actionExecute(
     double distance_to_destination = (toEigen2d(egoPosition(latest_ego_data_)) - toEigen2d(destination_)).norm();
     double total_route_distance = action_feedback_->distance_traveled + action_feedback_->distance_remaining;
     bool is_close_to_destination = (distance_to_destination <= destination_distance_threshold_);
-    bool has_traveled_sufficient_distance =
-        (action_feedback_->distance_traveled >= required_traveled_distance_proportion_ * total_route_distance);
+    // start and destination indices are each rounded by up to one sampling interval
+    bool has_traveled_sufficient_distance = (action_feedback_->distance_traveled + 2.0 * sampling_distance_ >=
+                                             required_traveled_distance_proportion_ * total_route_distance);
     has_reached_destination = (is_close_to_destination && has_traveled_sufficient_distance);
 
     // publish feedback
@@ -727,6 +728,7 @@ bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& de
     starting_point_ = egoPosition(latest_ego_data_);
     destination_ = destination_map;
     intermediate_destinations_ = intermediate_destinations_on_route;
+    intermediate_destination_lls_ = intermediate_destination_lls;
     latest_route_ = std::move(*planned_route);
     return true;
   } else {
@@ -776,23 +778,54 @@ void Lanelet2RoutePlanning::buildGlobalRouteMessage() {
                                                                  speedLimit(lanelet, point)));
   }
 
+  // A route via intermediate lanelets chains shortest paths, each ending at the first arrival at the next intermediate
+  // lanelet. On loops, a position can recur, so locate the start up to the first intermediate lanelet reached after the
+  // first route lanelet, which may end behind the ego position, and the destination from the last intermediate lanelet
+  // onwards.
+  const std::vector<size_t>& lanelet_idx_by_point = latest_lanelet_idx_by_reference_line_point_idx_;
+  size_t start_search_end = shortest_path_centerline.size();
+  size_t destination_search_start = 0;
+  size_t path_idx = 0;
+  for (size_t i = 0; i < intermediate_destination_lls_.size(); ++i) {
+    while (path_idx < shortest_path.size() && shortest_path[path_idx].id() != intermediate_destination_lls_[i].id()) {
+      ++path_idx;
+    }
+    if (path_idx == shortest_path.size()) {
+      break;
+    }
+    if (path_idx > 0 && start_search_end == shortest_path_centerline.size()) {
+      start_search_end = static_cast<size_t>(
+          std::upper_bound(lanelet_idx_by_point.begin(), lanelet_idx_by_point.end(), path_idx) - lanelet_idx_by_point.begin());
+    }
+    const auto via_lanelet_start = std::lower_bound(lanelet_idx_by_point.begin(), lanelet_idx_by_point.end(), path_idx);
+    // keep the last sample, as lanelets shorter than the sampling distance can have none
+    destination_search_start =
+        std::min(static_cast<size_t>(via_lanelet_start - lanelet_idx_by_point.begin()), shortest_path_centerline.size() - 1);
+  }
+  const std::vector<Eigen::Vector2d> start_centerline(shortest_path_centerline.begin(),
+                                                      shortest_path_centerline.begin() + start_search_end);
+  const std::vector<Eigen::Vector2d> destination_centerline(shortest_path_centerline.begin() + destination_search_start,
+                                                            shortest_path_centerline.end());
+  const std::vector<Eigen::Vector3d> destination_centerline_3d(shortest_path_centerline_3d.begin() + destination_search_start,
+                                                               shortest_path_centerline_3d.end());
+
   // optionally align route endpoints with the reference line
   if (project_destination_to_reference_line_) {
     starting_point_ = toRos(projectPointToLineString(toEigen(starting_point_), shortest_path_centerline_3d));
     for (auto& destination : intermediate_destinations_) {
       destination = toRos(projectPointToLineString(toEigen(destination), shortest_path_centerline_3d));
     }
-    destination_ = toRos(projectPointToLineString(toEigen(destination_), shortest_path_centerline_3d));
+    destination_ = toRos(projectPointToLineString(toEigen(destination_), destination_centerline_3d));
   }
   route_msg.destination = destination_;
   route_msg.intermediate_destinations = intermediate_destinations_;
-  // locate the route endpoints and current position in the complete route
+  // locate the route endpoints in the complete route; the route starts at the ego position
   route_msg.starting_route_element_idx =
-      matchPointToLineString(shortest_path_centerline, toEigen2d(starting_point_), 0, true, true);
-  route_msg.current_route_element_idx = matchPointToLineString(shortest_path_centerline, toEigen2d(egoPosition(latest_ego_data_)),
-                                                               route_msg.starting_route_element_idx, true, true);
+      indexOfLineStringPointClosestToPoint(start_centerline, toEigen2d(starting_point_), true, true);
+  route_msg.current_route_element_idx = route_msg.starting_route_element_idx;
   route_msg.destination_route_element_idx =
-      indexOfLineStringPointClosestToPoint(shortest_path_centerline, toEigen2d(destination_), true, false);
+      destination_search_start +
+      indexOfLineStringPointClosestToPoint(destination_centerline, toEigen2d(destination_), true, false);
 
   has_enriched_route_ = false;
   latest_route_msg_ = route_planning_msgs::msg::Route();
