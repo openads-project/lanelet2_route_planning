@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -99,7 +99,6 @@ $(function(){initNavTree('namespaceplan__route__action__client.html',''); initRe
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
-<a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">plan_route_action_client Namespace Reference</div></div>
 </div><!--header-->
@@ -115,95 +114,12 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Action client node for planning a route.  <a href="classplan__route__action__client_1_1PlanRouteActionClient.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
-Functions</h2></td></tr>
-<tr class="memitem:a25e3adc12a2cbcdba0a493e1d4461eeb" id="r_a25e3adc12a2cbcdba0a493e1d4461eeb"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; std::pair&lt; double, double &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25e3adc12a2cbcdba0a493e1d4461eeb">parseWaypoints</a> (const std::vector&lt; std::string &gt; &amp;waypoints_param, std::vector&lt; double &gt; &amp;waypoint_wait_times, const rclcpp::Logger &amp;logger)</td></tr>
-<tr class="memdesc:a25e3adc12a2cbcdba0a493e1d4461eeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses WGS84 waypoints from "&lt;LATITUDE&gt;,&lt;LONGITUDE&gt;[,&lt;WAIT_TIME_S&gt;]" strings.  <br /></td></tr>
-<tr class="separator:a25e3adc12a2cbcdba0a493e1d4461eeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:aa5ad83816090dd3b9ff1627db759c250" id="r_aa5ad83816090dd3b9ff1627db759c250"><td class="memTemplParams" colspan="2">template&lt;typename C &gt; </td></tr>
 <tr class="memitem:aa5ad83816090dd3b9ff1627db759c250"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa5ad83816090dd3b9ff1627db759c250">is_vector_v</a> = <a class="el" href="structplan__route__action__client_1_1is__vector.html">is_vector</a>&lt;C&gt;::value</td></tr>
 <tr class="separator:aa5ad83816090dd3b9ff1627db759c250"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
-<a id="a25e3adc12a2cbcdba0a493e1d4461eeb" name="a25e3adc12a2cbcdba0a493e1d4461eeb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a25e3adc12a2cbcdba0a493e1d4461eeb">&#9670;&#160;</a></span>parseWaypoints()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::optional&lt; std::vector&lt; std::pair&lt; double, double &gt; &gt; &gt; plan_route_action_client::parseWaypoints </td>
-          <td>(</td>
-          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>waypoints_param</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>waypoint_wait_times</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const rclcpp::Logger &amp;</td>          <td class="paramname"><span class="paramname"><em>logger</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Parses WGS84 waypoints from "&lt;LATITUDE&gt;,&lt;LONGITUDE&gt;[,&lt;WAIT_TIME_S&gt;]" strings. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">waypoints_param</td><td>waypoint parameter values </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">waypoint_wait_times</td><td>wait time for each waypoint </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">logger</td><td>ROS logger </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>parsed latitude/longitude pairs, or <code>std::nullopt</code> if parsing fails </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="plan__route__action__client_8cpp_source.html#l00029">29</a> of file <a class="el" href="plan__route__action__client_8cpp_source.html">plan_route_action_client.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   31</span>                                                                                                 {</div>
-<div class="line"><span class="lineno">   32</span>  std::vector&lt;std::pair&lt;double, double&gt;&gt; waypoints;</div>
-<div class="line"><span class="lineno">   33</span>  std::vector&lt;double&gt; parsed_wait_times;</div>
-<div class="line"><span class="lineno">   34</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; waypoint : waypoints_param) {</div>
-<div class="line"><span class="lineno">   35</span>    <span class="keywordtype">size_t</span> comma_pos = waypoint.find(<span class="charliteral">&#39;,&#39;</span>);</div>
-<div class="line"><span class="lineno">   36</span>    <span class="keywordflow">if</span> (comma_pos != std::string::npos) {</div>
-<div class="line"><span class="lineno">   37</span>      <span class="keywordflow">try</span> {</div>
-<div class="line"><span class="lineno">   38</span>        <span class="keywordtype">size_t</span> wait_time_comma_pos = waypoint.find(<span class="charliteral">&#39;,&#39;</span>, comma_pos + 1);</div>
-<div class="line"><span class="lineno">   39</span>        <span class="keywordflow">if</span> (wait_time_comma_pos != std::string::npos &amp;&amp; waypoint.find(<span class="charliteral">&#39;,&#39;</span>, wait_time_comma_pos + 1) != std::string::npos) {</div>
-<div class="line"><span class="lineno">   40</span>          <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">   41</span>        }</div>
-<div class="line"><span class="lineno">   42</span>        <span class="keywordtype">double</span> lat = std::stod(waypoint.substr(0, comma_pos));</div>
-<div class="line"><span class="lineno">   43</span>        <span class="keywordtype">double</span> lon = std::stod(waypoint.substr(comma_pos + 1, wait_time_comma_pos - comma_pos - 1));</div>
-<div class="line"><span class="lineno">   44</span>        <span class="keywordtype">double</span> wait_time_s = 0.0;</div>
-<div class="line"><span class="lineno">   45</span>        <span class="keywordflow">if</span> (wait_time_comma_pos != std::string::npos) {</div>
-<div class="line"><span class="lineno">   46</span>          wait_time_s = std::stod(waypoint.substr(wait_time_comma_pos + 1));</div>
-<div class="line"><span class="lineno">   47</span>        }</div>
-<div class="line"><span class="lineno">   48</span>        waypoints.emplace_back(lat, lon);</div>
-<div class="line"><span class="lineno">   49</span>        parsed_wait_times.push_back(wait_time_s);</div>
-<div class="line"><span class="lineno">   50</span>      } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::invalid_argument&amp; e) {</div>
-<div class="line"><span class="lineno">   51</span>        <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">   52</span>      } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::out_of_range&amp; e) {</div>
-<div class="line"><span class="lineno">   53</span>        <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">   54</span>      }</div>
-<div class="line"><span class="lineno">   55</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   56</span>      <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><span class="lineno">   57</span>    }</div>
-<div class="line"><span class="lineno">   58</span>  }</div>
-<div class="line"><span class="lineno">   59</span> </div>
-<div class="line"><span class="lineno">   60</span>  <span class="keywordflow">if</span> (!parsed_wait_times.empty() &amp;&amp; parsed_wait_times.back() &lt; 0.0) {</div>
-<div class="line"><span class="lineno">   61</span>    RCLCPP_WARN(logger, <span class="stringliteral">&quot;Last waypoint cannot be intermediate, treating it as stop with wait_time_s 0.0&quot;</span>);</div>
-<div class="line"><span class="lineno">   62</span>    parsed_wait_times.back() = 0.0;</div>
-<div class="line"><span class="lineno">   63</span>  }</div>
-<div class="line"><span class="lineno">   64</span> </div>
-<div class="line"><span class="lineno">   65</span>  waypoint_wait_times = parsed_wait_times;</div>
-<div class="line"><span class="lineno">   66</span>  <span class="keywordflow">return</span> waypoints;</div>
-<div class="line"><span class="lineno">   67</span>}</div>
-</div><!-- fragment -->
-</div>
-</div>
 <h2 class="groupheader">Variable Documentation</h2>
 <a id="aa5ad83816090dd3b9ff1627db759c250" name="aa5ad83816090dd3b9ff1627db759c250"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa5ad83816090dd3b9ff1627db759c250">&#9670;&#160;</a></span>is_vector_v</h2>
@@ -227,7 +143,7 @@ template&lt;typename C &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="plan__route__action__client_8hpp_source.html#l00029">29</a> of file <a class="el" href="plan__route__action__client_8hpp_source.html">plan_route_action_client.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="plan__route__action__client_8hpp_source.html#l00032">32</a> of file <a class="el" href="plan__route__action__client_8hpp_source.html">plan_route_action_client.hpp</a>.</p>
 
 </div>
 </div>

@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -104,6 +104,7 @@ $(function(){initNavTree('functions_func.html',''); initResizable(true); });
 <li>actionHandleAccepted()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#abfd24403e068c66c2a5075f1a394b9fa">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
 <li>actionHandleCancel()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#ad604ad227ddcc6780fc6e2a2a2dee518">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
 <li>actionHandleGoal()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a3abaf9aef149b2d8fe9b4ce6ef77b634">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
+<li>addRightOfWay()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ReciprocalRightOfWayTest.html#af650e322d2d017abfba7c1b69946a62a">lanelet2_route_planning::ReciprocalRightOfWayTest</a></li>
 <li>autoPlanningTimerCallback()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#aa058158d91c23213bc8c7bd0fe61f21a">plan_route_action_client::PlanRouteActionClient</a></li>
 </ul>
 
@@ -111,12 +112,19 @@ $(function(){initNavTree('functions_func.html',''); initResizable(true); });
 <h3><a id="index_b" name="index_b"></a>- b -</h3><ul>
 <li>buildEnrichedRouteMessage()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#ab81a95f63006da571db4ff6cf1d933ae">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
 <li>buildGlobalRouteMessage()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a1db2fd9e38a7bb1f92882ace22a750f6">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
-<li>buildRoutingGraph()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a4ff16b89a9ca1277cd0bc0abe05d0e44">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
+<li>buildRoutingGraph()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a4ff16b89a9ca1277cd0bc0abe05d0e44">lanelet2_route_planning::Lanelet2RoutePlanning</a>, <a class="el" href="classlanelet2__route__planning_1_1ReciprocalRightOfWayTest.html#a3121ef8bf92527014c6ba801f56c33f3">lanelet2_route_planning::ReciprocalRightOfWayTest</a></li>
 </ul>
 
 
 <h3><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>cancelOwnedGoal()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a8b1acba38eb0307e5890a6a23be80c21">plan_route_action_client::PlanRouteActionClient</a></li>
+<li>cancelRoute()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a6ae16ba953c185c197af165ffa2b9f57">plan_route_action_client::PlanRouteActionClient</a>, <a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a229d970c411317571cc078dc4ed3f19e">plan_route_panel::PlanRoutePanel</a></li>
 <li>checkMap()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a6e98efbd4f900598014778950082a138">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
+<li>clearRoute()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#aeefd756e5e9df2a9bd9d47c61f7f7888">plan_route_action_client::PlanRouteActionClient</a></li>
+<li>clientName()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a0c3f85fc4be40ec9ff620d7097ef42e1">plan_route_panel::PlanRoutePanel</a></li>
+<li>connectToAction()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a0deaa1516f4dc6d3c66216fa6e9061d1">plan_route_panel::PlanRoutePanel</a></li>
+<li>connectToClient()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#afd43cbd8b7fc19a7ec68190501148cbb">plan_route_panel::PlanRoutePanel</a></li>
+<li>customEvent()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a5e7b810670c8561dbd90fd78f1bdc00a">plan_route_panel::PlanRoutePanel</a></li>
 </ul>
 
 
@@ -138,29 +146,43 @@ $(function(){initNavTree('functions_func.html',''); initResizable(true); });
 <h3><a id="index_g" name="index_g"></a>- g -</h3><ul>
 <li>globalRouteCallback()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a2e4abb06b128deb2304995e1114b00f4">plan_route_action_client::PlanRouteActionClient</a></li>
 <li>globalRoutePublishTimerCallback()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a73d321d91c9ddd9e9e659d9ef4ce7c34">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
-<li>goalPoseCallback()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a423d92186d8948abd264693e81f50d68">plan_route_action_client::PlanRouteActionClient</a></li>
 <li>goalResponseCallback()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#ac33a231bdbdbb9ea4a63a920157a29db">plan_route_action_client::PlanRouteActionClient</a></li>
+</ul>
+
+
+<h3><a id="index_k" name="index_k"></a>- k -</h3><ul>
+<li>keepYield()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ReciprocalRightOfWayTest.html#accf7e2e64d6e26317acb0eb7b1c0d704">lanelet2_route_planning::ReciprocalRightOfWayTest</a></li>
 </ul>
 
 
 <h3><a id="index_l" name="index_l"></a>- l -</h3><ul>
 <li>Lanelet2RoutePlanning()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a013846c93d4100e6bf991c7e007613ab">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
+<li>load()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#ab6747b750c92a59c17a53d0147f93e5d">plan_route_panel::PlanRoutePanel</a></li>
+<li>loadPresets()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a1e8b94d33a90902ae2baddda5e545268">plan_route_panel::PlanRoutePanel</a></li>
 </ul>
 
 
 <h3><a id="index_m" name="index_m"></a>- m -</h3><ul>
-<li>makeLanelet()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ExtractRegulatoryElementsTest.html#a0a7c3d90d197fc8d8cab6d909dbaf415">lanelet2_route_planning::ExtractRegulatoryElementsTest</a></li>
+<li>makeBound()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ReciprocalRightOfWayTest.html#af5f84fc096da4db13b91ff7e62e8e4aa">lanelet2_route_planning::ReciprocalRightOfWayTest</a></li>
+<li>makeLanelet()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ExtractRegulatoryElementsTest.html#a0a7c3d90d197fc8d8cab6d909dbaf415">lanelet2_route_planning::ExtractRegulatoryElementsTest</a>, <a class="el" href="classlanelet2__route__planning_1_1ReciprocalRightOfWayTest.html#a35ecfad88a0998d1be373842c0cc30d3">lanelet2_route_planning::ReciprocalRightOfWayTest</a></li>
 <li>makeLine()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ExtractRegulatoryElementsTest.html#ab478e7722615bca67b10523f0aff114f">lanelet2_route_planning::ExtractRegulatoryElementsTest</a></li>
 <li>makePointSequence()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ExtractRegulatoryElementsTest.html#a255c0213338ca7f114b57371cda401a0">lanelet2_route_planning::ExtractRegulatoryElementsTest</a></li>
 </ul>
 
 
+<h3><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>onInitialize()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#ade0b5f6e07db4ee23841152917288612">plan_route_panel::PlanRoutePanel</a></li>
+</ul>
+
+
 <h3><a id="index_p" name="index_p"></a>- p -</h3><ul>
 <li>parametersCallback()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a07e0b21ea3c4c4f9ba09900eefbb8b0d">lanelet2_route_planning::Lanelet2RoutePlanning</a>, <a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a56d7e2103be1fab623898a7b9efc284c">plan_route_action_client::PlanRouteActionClient</a></li>
-<li>planRoute()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#adcf22e545c011754429d7550805b0054">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
+<li>planRoute()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a282c6591d220955ed65c0f02493ddfcd">lanelet2_route_planning::Lanelet2RoutePlanning</a>, <a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a35aa18ed1f9dfac2ab6ce93b451c1865">plan_route_panel::PlanRoutePanel</a></li>
 <li>PlanRouteActionClient()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a9be15ab7c8c166d271e3ba0293b4b452">plan_route_action_client::PlanRouteActionClient</a></li>
+<li>PlanRoutePanel()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a1ef7dcff16f1e163cd58bc24397eb637">plan_route_panel::PlanRoutePanel</a></li>
 <li>planToNextWaypoint()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a3fa9a9fe39370dea61609ac2ecbe7dca">plan_route_action_client::PlanRouteActionClient</a></li>
 <li>planToRandomDestination()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a316f2579aad885c4f2004e2e051e13dc">plan_route_action_client::PlanRouteActionClient</a></li>
+<li>point()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ReciprocalRightOfWayTest.html#ad08499ac947914ee5b977b1ed7d08537">lanelet2_route_planning::ReciprocalRightOfWayTest</a></li>
 <li>PointSequence()&#160;:&#160;<a class="el" href="structlanelet2__route__planning_1_1PointSequence.html#a621032b15b886ea305bdb393afdb8154">lanelet2_route_planning::PointSequence</a></li>
 <li>publishHealth()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#ab5b893c5b83779d7c34bfc31063853ed">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
 <li>publishTimerCallback()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#ad3fec36c1866ce22291b4741408c5602">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
@@ -168,13 +190,39 @@ $(function(){initNavTree('functions_func.html',''); initResizable(true); });
 
 
 <h3><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>rememberGoal()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#af6f529a2f48cb4e7c2fe31e790bf849d">plan_route_panel::PlanRoutePanel</a></li>
+<li>replyToCancelRequest()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a2db22e1af64b7d29b9959b95948fe749">plan_route_action_client::PlanRouteActionClient</a></li>
+<li>requestResult()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a75adcaf6454805d5827c3c3c7c19c352">plan_route_panel::PlanRoutePanel</a></li>
+<li>requestRoute()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a00417632d62697a9116c09880fca69e3">plan_route_action_client::PlanRouteActionClient</a></li>
 <li>resultCallback()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a44997574d616fb70be6f4d073bf77b65">plan_route_action_client::PlanRouteActionClient</a></li>
 </ul>
 
 
 <h3><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>save()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#ae930517b46c937ec945bcc7419c10768">plan_route_panel::PlanRoutePanel</a></li>
 <li>sendGoal()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a9cfc5f12f6f83180f18091b5a317ac6f">plan_route_action_client::PlanRouteActionClient</a></li>
+<li>sendRequest()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#ac9eb314352c487d0fe909585fb35f85d">plan_route_panel::PlanRoutePanel</a></li>
+<li>SetUp()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1ReciprocalRightOfWayTest.html#aebfe98e814805b4e9e892559897f540f">lanelet2_route_planning::ReciprocalRightOfWayTest</a></li>
 <li>setup()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a38280137b1d9a296bea8d69a72366e3f">lanelet2_route_planning::Lanelet2RoutePlanning</a>, <a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#af2379914c28ff79abc6ffe7f48ab744c">plan_route_action_client::PlanRouteActionClient</a></li>
+<li>showStatus()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a2672442139873c9450da82b51981c9a1">plan_route_panel::PlanRoutePanel</a></li>
+<li>stopRoute()&#160;:&#160;<a class="el" href="classplan__route__action__client_1_1PlanRouteActionClient.html#a6098b16d27a265d2c72d4a577939f3a3">plan_route_action_client::PlanRouteActionClient</a></li>
+</ul>
+
+
+<h3><a id="index_t" name="index_t"></a>- t -</h3><ul>
+<li>transformRoutePointToMap()&#160;:&#160;<a class="el" href="classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a2c81ceeb32328bb9239266bf432accc7">lanelet2_route_planning::Lanelet2RoutePlanning</a></li>
+</ul>
+
+
+<h3><a id="index_u" name="index_u"></a>- u -</h3><ul>
+<li>updateFeedback()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#ae428395272868d58b426fa48d9725d98">plan_route_panel::PlanRoutePanel</a></li>
+<li>updateGoalStatus()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#ac7dbd9bd387e604b5473d36db771db3e">plan_route_panel::PlanRoutePanel</a></li>
+<li>updatePlanButton()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#a5aca7d94a32cd4f207fc1e526b902019">plan_route_panel::PlanRoutePanel</a></li>
+</ul>
+
+
+<h3><a id="index__7E" name="index__7E"></a>- ~ -</h3><ul>
+<li>~PlanRoutePanel()&#160;:&#160;<a class="el" href="classplan__route__panel_1_1PlanRoutePanel.html#ade402dd7494e261055e3102f572b3e8e">plan_route_panel::PlanRoutePanel</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

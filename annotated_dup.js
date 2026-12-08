@@ -12,6 +12,7 @@ var annotated_dup =
       [ "PointSequence", "structlanelet2__route__planning_1_1PointSequence.html", "structlanelet2__route__planning_1_1PointSequence" ],
       [ "ProjectedLaneletPoints", "structlanelet2__route__planning_1_1ProjectedLaneletPoints.html", "structlanelet2__route__planning_1_1ProjectedLaneletPoints" ],
       [ "ProjectPointToLineStringAlongAxisResult", "structlanelet2__route__planning_1_1ProjectPointToLineStringAlongAxisResult.html", "structlanelet2__route__planning_1_1ProjectPointToLineStringAlongAxisResult" ],
+      [ "ReciprocalRightOfWayTest", "classlanelet2__route__planning_1_1ReciprocalRightOfWayTest.html", "classlanelet2__route__planning_1_1ReciprocalRightOfWayTest" ],
       [ "RegulatoryElementCandidate", "structlanelet2__route__planning_1_1RegulatoryElementCandidate.html", "structlanelet2__route__planning_1_1RegulatoryElementCandidate" ],
       [ "ResampleCenterlinesAlongPathResult", "structlanelet2__route__planning_1_1ResampleCenterlinesAlongPathResult.html", "structlanelet2__route__planning_1_1ResampleCenterlinesAlongPathResult" ],
       [ "TopicDiagnosticConfig", "structlanelet2__route__planning_1_1TopicDiagnosticConfig.html", "structlanelet2__route__planning_1_1TopicDiagnosticConfig" ]
@@ -20,5 +21,9 @@ var annotated_dup =
       [ "is_vector", "structplan__route__action__client_1_1is__vector.html", null ],
       [ "is_vector< std::vector< T, A > >", "structplan__route__action__client_1_1is__vector_3_01std_1_1vector_3_01T_00_01A_01_4_01_4.html", null ],
       [ "PlanRouteActionClient", "classplan__route__action__client_1_1PlanRouteActionClient.html", "classplan__route__action__client_1_1PlanRouteActionClient" ]
+    ] ],
+    [ "plan_route_panel", "namespaceplan__route__panel.html", [
+      [ "CallbackBridge", "structplan__route__panel_1_1CallbackBridge.html", "structplan__route__panel_1_1CallbackBridge" ],
+      [ "PlanRoutePanel", "classplan__route__panel_1_1PlanRoutePanel.html", "classplan__route__panel_1_1PlanRoutePanel" ]
     ] ]
 ];

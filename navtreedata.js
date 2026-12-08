@@ -38,7 +38,9 @@ var NAVTREE =
       [ "Route Message Format", "md_docs_2IMPLEMENTATION.html#autotoc_md10", null ],
       [ "Map Requirements", "md_docs_2IMPLEMENTATION.html#autotoc_md11", [
         [ "Regulatory Elements", "md_docs_2IMPLEMENTATION.html#autotoc_md12", null ],
-        [ "Route-Dependent Yield Filtering (Optional)", "md_docs_2IMPLEMENTATION.html#autotoc_md13", null ]
+        [ "Route-Dependent Yield Filtering (Optional)", "md_docs_2IMPLEMENTATION.html#autotoc_md13", [
+          [ "Reciprocal Right of Way (Left Turns Yield to Oncoming Traffic)", "md_docs_2IMPLEMENTATION.html#autotoc_md14", null ]
+        ] ]
       ] ]
     ] ],
     [ "Namespaces", "namespaces.html", [
@@ -46,7 +48,8 @@ var NAVTREE =
       [ "Namespace Members", "namespacemembers.html", [
         [ "All", "namespacemembers.html", null ],
         [ "Functions", "namespacemembers_func.html", null ],
-        [ "Variables", "namespacemembers_vars.html", null ]
+        [ "Variables", "namespacemembers_vars.html", null ],
+        [ "Enumerations", "namespacemembers_enum.html", null ]
       ] ]
     ] ],
     [ "Classes", "annotated.html", [
@@ -54,7 +57,7 @@ var NAVTREE =
       [ "Class Index", "classes.html", null ],
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Class Members", "functions.html", [
-        [ "All", "functions.html", null ],
+        [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ],
         [ "Typedefs", "functions_type.html", null ]
@@ -64,7 +67,8 @@ var NAVTREE =
       [ "File List", "files.html", "files_dup" ],
       [ "File Members", "globals.html", [
         [ "All", "globals.html", null ],
-        [ "Functions", "globals_func.html", null ]
+        [ "Functions", "globals_func.html", null ],
+        [ "Variables", "globals_vars.html", null ]
       ] ]
     ] ]
   ] ]
@@ -73,8 +77,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classplan__route__action__client_1_1PlanRouteActionClient.html#aff7352d4659ad20e4a82c44e1059db48",
-"structlanelet2__route__planning_1_1ProjectedLaneletPoints.html#ad4e38629474316ccd71018a940c90fd6"
+"classplan__route__action__client_1_1PlanRouteActionClient.html#a4d909d65a512089b6208fc4d1ff04667",
+"functions_o.html",
+"structlanelet2__route__planning_1_1TopicDiagnosticConfig.html#a27b1e06ea14d42552a4f489ac8821c63"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

@@ -18,9 +18,15 @@ var searchData=
   ['latest_5froute_5f_15',['latest_route_',['../classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a6dad172dc12ca5b9ca20051a05863cc7',1,'lanelet2_route_planning::Lanelet2RoutePlanning']]],
   ['latest_5froute_5fmsg_5f_16',['latest_route_msg_',['../classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a7e340665991c3655166b2afcb65dfa3d',1,'lanelet2_route_planning::Lanelet2RoutePlanning']]],
   ['latest_5fsuggested_5fturn_5fsignal_5fdistance_5fahead_5fby_5froute_5felement_5fby_5flane_5felement_5f_17',['latest_suggested_turn_signal_distance_ahead_by_route_element_by_lane_element_',['../classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#aba5e7c8583ce2824becf506efbb37064',1,'lanelet2_route_planning::Lanelet2RoutePlanning']]],
-  ['left_5fbound_5fpoint_18',['left_bound_point',['../structlanelet2__route__planning_1_1ProjectedLaneletPoints.html#aed8b2134bb63f070e9ba737f726a8aa2',1,'lanelet2_route_planning::ProjectedLaneletPoints']]],
-  ['licensing_19',['⚖️ Licensing',['../index.html#autotoc_md7',1,'']]],
-  ['ll2_5finterface_5f_20',['ll2_interface_',['../classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#aff6c720954b1f0d7865e4165be32a3f4',1,'lanelet2_route_planning::Lanelet2RoutePlanning::ll2_interface_'],['../classplan__route__action__client_1_1PlanRouteActionClient.html#aff7352d4659ad20e4a82c44e1059db48',1,'plan_route_action_client::PlanRouteActionClient::ll2_interface_']]],
-  ['ll2_5fmap_5fserver_5fname_5f_21',['ll2_map_server_name_',['../classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a3ceced2e1a88ee105b50de8aa984a514',1,'lanelet2_route_planning::Lanelet2RoutePlanning::ll2_map_server_name_'],['../classplan__route__action__client_1_1PlanRouteActionClient.html#a9f5c2b8ccbf82da0346db832b74426cf',1,'plan_route_action_client::PlanRouteActionClient::ll2_map_server_name_']]],
-  ['localroutewindow_22',['LocalRouteWindow',['../structlanelet2__route__planning_1_1LocalRouteWindow.html',1,'lanelet2_route_planning']]]
+  ['latitude_18',['latitude',['../plan__route__panel_8cpp.html#a76714bdbc5c536fa77dfb14533ff82a9',1,'plan_route_panel.cpp']]],
+  ['left_19',['Left',['../namespacelanelet2__route__planning.html#a0145d79eaf87776ada6e6bbff2ea400da945d5e233cf7d6240f6b783b36a374ff',1,'lanelet2_route_planning']]],
+  ['left_20turns_20yield_20to_20oncoming_20traffic_20',['Reciprocal Right of Way (Left Turns Yield to Oncoming Traffic)',['../md_docs_2IMPLEMENTATION.html#autotoc_md14',1,'']]],
+  ['left_5fbound_5fpoint_21',['left_bound_point',['../structlanelet2__route__planning_1_1ProjectedLaneletPoints.html#aed8b2134bb63f070e9ba737f726a8aa2',1,'lanelet2_route_planning::ProjectedLaneletPoints']]],
+  ['licensing_22',['⚖️ Licensing',['../index.html#autotoc_md7',1,'']]],
+  ['ll2_5finterface_5f_23',['ll2_interface_',['../classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#aff6c720954b1f0d7865e4165be32a3f4',1,'lanelet2_route_planning::Lanelet2RoutePlanning::ll2_interface_'],['../classplan__route__action__client_1_1PlanRouteActionClient.html#aff7352d4659ad20e4a82c44e1059db48',1,'plan_route_action_client::PlanRouteActionClient::ll2_interface_']]],
+  ['ll2_5fmap_5fserver_5fname_5f_24',['ll2_map_server_name_',['../classlanelet2__route__planning_1_1Lanelet2RoutePlanning.html#a3ceced2e1a88ee105b50de8aa984a514',1,'lanelet2_route_planning::Lanelet2RoutePlanning::ll2_map_server_name_'],['../classplan__route__action__client_1_1PlanRouteActionClient.html#a9f5c2b8ccbf82da0346db832b74426cf',1,'plan_route_action_client::PlanRouteActionClient::ll2_map_server_name_']]],
+  ['load_25',['load',['../classplan__route__panel_1_1PlanRoutePanel.html#ab6747b750c92a59c17a53d0147f93e5d',1,'plan_route_panel::PlanRoutePanel']]],
+  ['loadpresets_26',['loadPresets',['../classplan__route__panel_1_1PlanRoutePanel.html#a1e8b94d33a90902ae2baddda5e545268',1,'plan_route_panel::PlanRoutePanel']]],
+  ['localroutewindow_27',['LocalRouteWindow',['../structlanelet2__route__planning_1_1LocalRouteWindow.html',1,'lanelet2_route_planning']]],
+  ['longitude_28',['longitude',['../plan__route__panel_8cpp.html#ac155e35fdeebafc89723a51520fb9fe6',1,'plan_route_panel.cpp']]]
 ];

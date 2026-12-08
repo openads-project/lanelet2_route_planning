@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -104,7 +104,8 @@ $(function(){initNavTree('plan__route__action__client_8hpp.html',''); initResiza
   <div class="headertitle"><div class="title">plan_route_action_client.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;memory&gt;</code><br />
+<div class="textblock"><code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
@@ -112,10 +113,12 @@ $(function(){initNavTree('plan__route__action__client_8hpp.html',''); initResiza
 <code>#include &lt;geometry_msgs/msg/point_stamped.hpp&gt;</code><br />
 <code>#include &lt;geometry_msgs/msg/pose_stamped.hpp&gt;</code><br />
 <code>#include &lt;lanelet2_map_interface/lanelet2_map_interface.hpp&gt;</code><br />
+<code>#include &lt;plan_route_action_client/srv/request_route.hpp&gt;</code><br />
 <code>#include &lt;rclcpp/rclcpp.hpp&gt;</code><br />
 <code>#include &lt;rclcpp_action/rclcpp_action.hpp&gt;</code><br />
 <code>#include &lt;route_planning_msgs/action/plan_route.hpp&gt;</code><br />
 <code>#include &lt;route_planning_msgs/msg/route.hpp&gt;</code><br />
+<code>#include &lt;std_srvs/srv/trigger.hpp&gt;</code><br />
 </div>
 <p><a href="plan__route__action__client_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">

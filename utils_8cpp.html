@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -177,6 +177,15 @@ Functions</h2></td></tr>
 <tr class="memitem:af3e9aeae135cc33928c1f52ece4cf191" id="r_af3e9aeae135cc33928c1f52ece4cf191"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structlanelet2__route__planning_1_1RegulatoryElementCandidate.html">RegulatoryElementCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#af3e9aeae135cc33928c1f52ece4cf191">lanelet2_route_planning::regulatoryElementCandidate</a> (const lanelet::ConstLanelet &amp;lanelet, const std::shared_ptr&lt; const lanelet::RegulatoryElement &gt; &amp;regulatory_element)</td></tr>
 <tr class="memdesc:af3e9aeae135cc33928c1f52ece4cf191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects a rule that applies to the given lanelet and determines its effect line.  <br /></td></tr>
 <tr class="separator:af3e9aeae135cc33928c1f52ece4cf191"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c9aa675b493d5bc665c1cef5a96384e" id="r_a4c9aa675b493d5bc665c1cef5a96384e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a4c9aa675b493d5bc665c1cef5a96384e">lanelet2_route_planning::boundaryPosition</a> (const lanelet::BasicPolygon2d &amp;ring, const lanelet::BasicPoint2d &amp;point)</td></tr>
+<tr class="memdesc:a4c9aa675b493d5bc665c1cef5a96384e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the counterclockwise arc length from the first ring point to the projection of a point onto the ring.  <br /></td></tr>
+<tr class="separator:a4c9aa675b493d5bc665c1cef5a96384e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacfcdc73135d346408bfeb22629f4bbc" id="r_aacfcdc73135d346408bfeb22629f4bbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacelanelet2__route__planning.html#a0145d79eaf87776ada6e6bbff2ea400d">CrossesOncoming</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#aacfcdc73135d346408bfeb22629f4bbc">lanelet2_route_planning::crossesOncoming</a> (const lanelet::ConstLanelet &amp;approach, const lanelet::ConstLanelet &amp;exit, const lanelet::ConstLanelet &amp;oncoming, const lanelet::BasicPolygon2d &amp;ring)</td></tr>
+<tr class="memdesc:aacfcdc73135d346408bfeb22629f4bbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether a movement through an intersection Area turns left across the given oncoming traffic.  <br /></td></tr>
+<tr class="separator:aacfcdc73135d346408bfeb22629f4bbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48807e9ac47bdadb9830a77751540076" id="r_a48807e9ac47bdadb9830a77751540076"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a48807e9ac47bdadb9830a77751540076">lanelet2_route_planning::yieldsToApproach</a> (const lanelet::ConstLanelet &amp;priority, const lanelet::ConstLanelet &amp;yielding, lanelet::Id intersection_area_id)</td></tr>
+<tr class="memdesc:a48807e9ac47bdadb9830a77751540076"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a priority lanelet itself has to yield to a lanelet in another RightOfWay of the same Area.  <br /></td></tr>
+<tr class="separator:a48807e9ac47bdadb9830a77751540076"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c16e0c37cdc89f0989694f6bcb1dfa2" id="r_a3c16e0c37cdc89f0989694f6bcb1dfa2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a3c16e0c37cdc89f0989694f6bcb1dfa2">lanelet2_route_planning::keepYieldForRoute</a> (const lanelet::routing::LaneletPath &amp;path, size_t yield_lanelet_idx, const lanelet::RightOfWay &amp;right_of_way, const std::vector&lt; const <a class="el" href="structlanelet2__route__planning_1_1ParticipantRoutingGraph.html">ParticipantRoutingGraph</a> * &gt; &amp;priority_routing_graphs)</td></tr>
 <tr class="memdesc:a3c16e0c37cdc89f0989694f6bcb1dfa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps a RightOfWay Yield unless every priority path through its intersection area misses the chosen route.  <br /></td></tr>
 <tr class="separator:a3c16e0c37cdc89f0989694f6bcb1dfa2"><td class="memSeparator" colspan="2">&#160;</td></tr>

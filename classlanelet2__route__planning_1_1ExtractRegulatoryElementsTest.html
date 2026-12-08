@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -124,7 +124,7 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="test__utils_8cpp_source.html#l00014">14</a> of file <a class="el" href="test__utils_8cpp_source.html">test_utils.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="test__utils_8cpp_source.html#l00022">22</a> of file <a class="el" href="test__utils_8cpp_source.html">test_utils.cpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a0a7c3d90d197fc8d8cab6d909dbaf415" name="a0a7c3d90d197fc8d8cab6d909dbaf415"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0a7c3d90d197fc8d8cab6d909dbaf415">&#9670;&#160;</a></span>makeLanelet()</h2>
@@ -155,14 +155,14 @@ Static Protected Member Functions</h2></td></tr>
 
 <p>Creates a straight lanelet centered at the given lateral position. </p>
 
-<p class="definition">Definition at line <a class="el" href="test__utils_8cpp_source.html#l00019">19</a> of file <a class="el" href="test__utils_8cpp_source.html">test_utils.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   19</span>                                                            {</div>
-<div class="line"><span class="lineno">   20</span>    lanelet::LineString3d left_bound(<span class="keywordtype">id</span> + 1,</div>
-<div class="line"><span class="lineno">   21</span>                                     {lanelet::Point3d(<span class="keywordtype">id</span> + 2, 0.0, y + 1.0, 0.0), lanelet::Point3d(<span class="keywordtype">id</span> + 3, 10.0, y + 1.0, 0.0)});</div>
-<div class="line"><span class="lineno">   22</span>    lanelet::LineString3d right_bound(</div>
-<div class="line"><span class="lineno">   23</span>        <span class="keywordtype">id</span> + 4, {lanelet::Point3d(<span class="keywordtype">id</span> + 5, 0.0, y - 1.0, 0.0), lanelet::Point3d(<span class="keywordtype">id</span> + 6, 10.0, y - 1.0, 0.0)});</div>
-<div class="line"><span class="lineno">   24</span>    <span class="keywordflow">return</span> lanelet::Lanelet(<span class="keywordtype">id</span>, left_bound, right_bound);</div>
-<div class="line"><span class="lineno">   25</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="test__utils_8cpp_source.html#l00027">27</a> of file <a class="el" href="test__utils_8cpp_source.html">test_utils.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   27</span>                                                            {</div>
+<div class="line"><span class="lineno">   28</span>    lanelet::LineString3d left_bound(<span class="keywordtype">id</span> + 1,</div>
+<div class="line"><span class="lineno">   29</span>                                     {lanelet::Point3d(<span class="keywordtype">id</span> + 2, 0.0, y + 1.0, 0.0), lanelet::Point3d(<span class="keywordtype">id</span> + 3, 10.0, y + 1.0, 0.0)});</div>
+<div class="line"><span class="lineno">   30</span>    lanelet::LineString3d right_bound(</div>
+<div class="line"><span class="lineno">   31</span>        <span class="keywordtype">id</span> + 4, {lanelet::Point3d(<span class="keywordtype">id</span> + 5, 0.0, y - 1.0, 0.0), lanelet::Point3d(<span class="keywordtype">id</span> + 6, 10.0, y - 1.0, 0.0)});</div>
+<div class="line"><span class="lineno">   32</span>    <span class="keywordflow">return</span> lanelet::Lanelet(<span class="keywordtype">id</span>, left_bound, right_bound);</div>
+<div class="line"><span class="lineno">   33</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -210,10 +210,10 @@ Static Protected Member Functions</h2></td></tr>
 
 <p>Creates a two-point line string. </p>
 
-<p class="definition">Definition at line <a class="el" href="test__utils_8cpp_source.html#l00030">30</a> of file <a class="el" href="test__utils_8cpp_source.html">test_utils.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   30</span>                                                                                                {</div>
-<div class="line"><span class="lineno">   31</span>    <span class="keywordflow">return</span> lanelet::LineString3d(<span class="keywordtype">id</span>, {lanelet::Point3d(<span class="keywordtype">id</span> + 1, x1, y1, 0.0), lanelet::Point3d(<span class="keywordtype">id</span> + 2, x2, y2, 0.0)});</div>
-<div class="line"><span class="lineno">   32</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="test__utils_8cpp_source.html#l00038">38</a> of file <a class="el" href="test__utils_8cpp_source.html">test_utils.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   38</span>                                                                                                {</div>
+<div class="line"><span class="lineno">   39</span>    <span class="keywordflow">return</span> lanelet::LineString3d(<span class="keywordtype">id</span>, {lanelet::Point3d(<span class="keywordtype">id</span> + 1, x1, y1, 0.0), lanelet::Point3d(<span class="keywordtype">id</span> + 2, x2, y2, 0.0)});</div>
+<div class="line"><span class="lineno">   40</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -251,10 +251,10 @@ Static Protected Member Functions</h2></td></tr>
 
 <p>Creates a straight three-point route sequence. </p>
 
-<p class="definition">Definition at line <a class="el" href="test__utils_8cpp_source.html#l00037">37</a> of file <a class="el" href="test__utils_8cpp_source.html">test_utils.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   37</span>                                                                                                {</div>
-<div class="line"><span class="lineno">   38</span>    <span class="keywordflow">return</span> PointSequence(Eigen::Vector2d(current_x - 2.0, y), Eigen::Vector2d(current_x, y), Eigen::Vector2d(next_x, y));</div>
-<div class="line"><span class="lineno">   39</span>  }</div>
+<p class="definition">Definition at line <a class="el" href="test__utils_8cpp_source.html#l00045">45</a> of file <a class="el" href="test__utils_8cpp_source.html">test_utils.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   45</span>                                                                                                {</div>
+<div class="line"><span class="lineno">   46</span>    <span class="keywordflow">return</span> PointSequence(Eigen::Vector2d(current_x - 2.0, y), Eigen::Vector2d(current_x, y), Eigen::Vector2d(next_x, y));</div>
+<div class="line"><span class="lineno">   47</span>  }</div>
 </div><!-- fragment -->
 </div>
 </div>

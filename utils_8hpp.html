@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -100,6 +100,7 @@ $(function(){initNavTree('utils_8hpp.html',''); initResizable(true); });
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#namespaces">Namespaces</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">utils.hpp File Reference</div></div>
 </div><!--header-->
@@ -114,6 +115,7 @@ $(function(){initNavTree('utils_8hpp.html',''); initResizable(true); });
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;lanelet2_core/primitives/BasicRegulatoryElements.h&gt;</code><br />
 <code>#include &lt;lanelet2_core/primitives/Lanelet.h&gt;</code><br />
+<code>#include &lt;lanelet2_core/primitives/Polygon.h&gt;</code><br />
 <code>#include &lt;lanelet2_routing/LaneletPath.h&gt;</code><br />
 <code>#include &lt;lanelet2_routing/RoutingGraph.h&gt;</code><br />
 <code>#include &lt;lanelet2_traffic_rules/TrafficRules.h&gt;</code><br />
@@ -155,6 +157,15 @@ Namespaces</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html">lanelet2_route_planning</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a0145d79eaf87776ada6e6bbff2ea400d" id="r_a0145d79eaf87776ada6e6bbff2ea400d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a0145d79eaf87776ada6e6bbff2ea400d">lanelet2_route_planning::CrossesOncoming</a> { <a class="el" href="namespacelanelet2__route__planning.html#a0145d79eaf87776ada6e6bbff2ea400da945d5e233cf7d6240f6b783b36a374ff">lanelet2_route_planning::Left</a>
+, <a class="el" href="namespacelanelet2__route__planning.html#a0145d79eaf87776ada6e6bbff2ea400dad2fd3ffd628d470760d385b76ef24b91">lanelet2_route_planning::NotLeft</a>
+, <a class="el" href="namespacelanelet2__route__planning.html#a0145d79eaf87776ada6e6bbff2ea400da02266588dfd4e565cc42949d0c73f28c">lanelet2_route_planning::Ambiguous</a>
+ }</td></tr>
+<tr class="memdesc:a0145d79eaf87776ada6e6bbff2ea400d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of crossesOncoming.  <a href="namespacelanelet2__route__planning.html#a0145d79eaf87776ada6e6bbff2ea400d">More...</a><br /></td></tr>
+<tr class="separator:a0145d79eaf87776ada6e6bbff2ea400d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a3291e169e7c526a7a3ec09a96ef17c3a" id="r_a3291e169e7c526a7a3ec09a96ef17c3a"><td class="memItemLeft" align="right" valign="top">std::optional&lt; lanelet::routing::Route &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a3291e169e7c526a7a3ec09a96ef17c3a">lanelet2_route_planning::getRoute</a> (const lanelet::routing::RoutingGraphUPtr &amp;routing_graph, const std::vector&lt; lanelet::ConstLanelet &gt; &amp;route_lanelets)</td></tr>
@@ -193,6 +204,15 @@ Functions</h2></td></tr>
 <tr class="memitem:a3c87a8469d0cd987f667edf87d254180" id="r_a3c87a8469d0cd987f667edf87d254180"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a3c87a8469d0cd987f667edf87d254180">lanelet2_route_planning::isLineStringDrivable</a> (const lanelet::ConstLineString3d &amp;line_string)</td></tr>
 <tr class="memdesc:a3c87a8469d0cd987f667edf87d254180"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if lanelet line string has a type that is considered drivable.  <br /></td></tr>
 <tr class="separator:a3c87a8469d0cd987f667edf87d254180"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c9aa675b493d5bc665c1cef5a96384e" id="r_a4c9aa675b493d5bc665c1cef5a96384e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a4c9aa675b493d5bc665c1cef5a96384e">lanelet2_route_planning::boundaryPosition</a> (const lanelet::BasicPolygon2d &amp;ring, const lanelet::BasicPoint2d &amp;point)</td></tr>
+<tr class="memdesc:a4c9aa675b493d5bc665c1cef5a96384e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the counterclockwise arc length from the first ring point to the projection of a point onto the ring.  <br /></td></tr>
+<tr class="separator:a4c9aa675b493d5bc665c1cef5a96384e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacfcdc73135d346408bfeb22629f4bbc" id="r_aacfcdc73135d346408bfeb22629f4bbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacelanelet2__route__planning.html#a0145d79eaf87776ada6e6bbff2ea400d">CrossesOncoming</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#aacfcdc73135d346408bfeb22629f4bbc">lanelet2_route_planning::crossesOncoming</a> (const lanelet::ConstLanelet &amp;approach, const lanelet::ConstLanelet &amp;exit, const lanelet::ConstLanelet &amp;oncoming, const lanelet::BasicPolygon2d &amp;ring)</td></tr>
+<tr class="memdesc:aacfcdc73135d346408bfeb22629f4bbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determines whether a movement through an intersection Area turns left across the given oncoming traffic.  <br /></td></tr>
+<tr class="separator:aacfcdc73135d346408bfeb22629f4bbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48807e9ac47bdadb9830a77751540076" id="r_a48807e9ac47bdadb9830a77751540076"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a48807e9ac47bdadb9830a77751540076">lanelet2_route_planning::yieldsToApproach</a> (const lanelet::ConstLanelet &amp;priority, const lanelet::ConstLanelet &amp;yielding, lanelet::Id intersection_area_id)</td></tr>
+<tr class="memdesc:a48807e9ac47bdadb9830a77751540076"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a priority lanelet itself has to yield to a lanelet in another RightOfWay of the same Area.  <br /></td></tr>
+<tr class="separator:a48807e9ac47bdadb9830a77751540076"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c16e0c37cdc89f0989694f6bcb1dfa2" id="r_a3c16e0c37cdc89f0989694f6bcb1dfa2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelanelet2__route__planning.html#a3c16e0c37cdc89f0989694f6bcb1dfa2">lanelet2_route_planning::keepYieldForRoute</a> (const lanelet::routing::LaneletPath &amp;path, size_t yield_lanelet_idx, const lanelet::RightOfWay &amp;right_of_way, const std::vector&lt; const <a class="el" href="structlanelet2__route__planning_1_1ParticipantRoutingGraph.html">ParticipantRoutingGraph</a> * &gt; &amp;priority_routing_graphs)</td></tr>
 <tr class="memdesc:a3c16e0c37cdc89f0989694f6bcb1dfa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps a RightOfWay Yield unless every priority path through its intersection area misses the chosen route.  <br /></td></tr>
 <tr class="separator:a3c16e0c37cdc89f0989694f6bcb1dfa2"><td class="memSeparator" colspan="2">&#160;</td></tr>

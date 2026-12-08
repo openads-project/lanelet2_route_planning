@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['extractregulatoryelementsresult_0',['ExtractRegulatoryElementsResult',['../structlanelet2__route__planning_1_1ExtractRegulatoryElementsResult.html',1,'lanelet2_route_planning']]],
-  ['extractregulatoryelementstest_1',['ExtractRegulatoryElementsTest',['../classlanelet2__route__planning_1_1ExtractRegulatoryElementsTest.html',1,'lanelet2_route_planning']]]
+  ['callbackbridge_0',['CallbackBridge',['../structplan__route__panel_1_1CallbackBridge.html',1,'plan_route_panel']]]
 ];

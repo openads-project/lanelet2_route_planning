@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -124,13 +124,23 @@ Route-Dependent Yield Filtering (Optional)</h2>
 <li>The Area covers all crossing and merging movements of the junction, but no neighboring junction.</li>
 <li>The Area overlaps the first route lanelet after the yielding lanelet and each priority lanelet or its successor.</li>
 <li><code>following</code> connections lead through the junction to its exits without lane changes.</li>
+<li>Approaches end and exits start at the Area boundary.</li>
 </ul>
 <p>Yield is omitted only if no priority movement conflicts with the selected route:</p>
 <ul>
 <li>Priority movements are all lanelets reachable inside the Area and their first exits, for each legal direction of the vehicle, bicycle, and pedestrian routing graphs.</li>
 <li>A conflict is a shared lanelet or any contact of the 2D centerlines.</li>
 <li>Yield is retained for missing or invalid Area data or routing graphs, dead ends inside the Area, priority directions without exit, or search limits.</li>
-<li>Other rule types are not filtered. </li>
+<li>Other rule types are not filtered.</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md14"></a>
+Reciprocal Right of Way (Left Turns Yield to Oncoming Traffic)</h3>
+<p>Lanelet2 references a <code>RightOfWay</code> at the last lanelet before the intersection. A rule that only applies to left turns (§9(3) StVO) is therefore mapped as two reciprocal <code>RightOfWay</code> relations of the same Area: approach A yields to the opposite approach B, and B yields to A. Taken literally, every movement of A would yield to every movement of B.</p>
+<ul>
+<li>If the priority approach B yields to the yielding approach A in another <code>RightOfWay</code> of the same Area, and the selected route does not turn left across B, conflicts with movements of B that turn left across A are ignored.</li>
+<li>A movement turns left across oncoming traffic if, walking counterclockwise along the Area boundary from its approach, its exit lies completely beyond the oncoming entry (right-hand traffic). Exit and entry are the intervals spanned by the start and end points of the lanelet bounds. Turn angles are not used.</li>
+<li>If exit and oncoming entry overlap, e.g. on a shared bidirectional lanelet, the movement is ambiguous and treated conservatively: the route counts as turning left and the priority movement as not turning left, so Yield is retained.</li>
+<li>Left-turn routes are never exempted. </li>
 </ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

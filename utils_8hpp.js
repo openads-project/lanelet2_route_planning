@@ -7,11 +7,18 @@ var utils_8hpp =
     [ "lanelet2_route_planning::RegulatoryElementCandidate", "structlanelet2__route__planning_1_1RegulatoryElementCandidate.html", "structlanelet2__route__planning_1_1RegulatoryElementCandidate" ],
     [ "lanelet2_route_planning::ParticipantRoutingGraph", "structlanelet2__route__planning_1_1ParticipantRoutingGraph.html", "structlanelet2__route__planning_1_1ParticipantRoutingGraph" ],
     [ "lanelet2_route_planning::ResampleCenterlinesAlongPathResult", "structlanelet2__route__planning_1_1ResampleCenterlinesAlongPathResult.html", "structlanelet2__route__planning_1_1ResampleCenterlinesAlongPathResult" ],
+    [ "CrossesOncoming", "utils_8hpp.html#a0145d79eaf87776ada6e6bbff2ea400d", [
+      [ "Left", "utils_8hpp.html#a0145d79eaf87776ada6e6bbff2ea400da945d5e233cf7d6240f6b783b36a374ff", null ],
+      [ "NotLeft", "utils_8hpp.html#a0145d79eaf87776ada6e6bbff2ea400dad2fd3ffd628d470760d385b76ef24b91", null ],
+      [ "Ambiguous", "utils_8hpp.html#a0145d79eaf87776ada6e6bbff2ea400da02266588dfd4e565cc42949d0c73f28c", null ]
+    ] ],
     [ "adjacentLeftOrRightLanelets", "utils_8hpp.html#aeac1b965fda14a42d1dd790dbd68b4cf", null ],
+    [ "boundaryPosition", "utils_8hpp.html#a4c9aa675b493d5bc665c1cef5a96384e", null ],
     [ "changesLaneFromPointToPoint", "utils_8hpp.html#a2a47b77325716c38d2993a9c17b6e3b9", null ],
     [ "computeFollowingLaneIdxOffset", "utils_8hpp.html#a94780401264548ec19b86e770387112b", null ],
     [ "considerOrderForPointMatchedToLineString", "utils_8hpp.html#ab981542d0ae82debf4c6eab9a7b472d7", null ],
     [ "createMinimalRouteElement", "utils_8hpp.html#a6c9f8e437a34a79eee2e6487aec9e4e6", null ],
+    [ "crossesOncoming", "utils_8hpp.html#aacfcdc73135d346408bfeb22629f4bbc", null ],
     [ "distanceRemaining", "utils_8hpp.html#afa3a83bc8ca8d36274f8b6408bd8ce2e", null ],
     [ "distanceTraveled", "utils_8hpp.html#a24300575238bc61fe1bdfd2c1aea7ed1", null ],
     [ "estimateRemainingTime", "utils_8hpp.html#a63c9b92787d976e6ea0ef02032583c4d", null ],
@@ -40,5 +47,6 @@ var utils_8hpp =
     [ "sortLaneletsByMatchingCost", "utils_8hpp.html#aa2df16df3e8d469b88287f754ed6dd42", null ],
     [ "speedLimit", "utils_8hpp.html#a84f6c4db8ae7b85db380c7fcd8e8aec1", null ],
     [ "speedLimit", "utils_8hpp.html#a88506413aff3fa4a4db51fe21688f816", null ],
-    [ "suggestedTurnSignal", "utils_8hpp.html#af91975cff7b2973ea8c154094191f576", null ]
+    [ "suggestedTurnSignal", "utils_8hpp.html#af91975cff7b2973ea8c154094191f576", null ],
+    [ "yieldsToApproach", "utils_8hpp.html#a48807e9ac47bdadb9830a77751540076", null ]
 ];

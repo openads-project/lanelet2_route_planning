@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -105,6 +105,7 @@ $(function(){initNavTree('plan__route__action__client_8cpp.html',''); initResiza
 <div class="contents">
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;chrono&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
 <code>#include &lt;functional&gt;</code><br />
 <code>#include &lt;iterator&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
@@ -125,9 +126,6 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a25e3adc12a2cbcdba0a493e1d4461eeb" id="r_a25e3adc12a2cbcdba0a493e1d4461eeb"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; std::pair&lt; double, double &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceplan__route__action__client.html#a25e3adc12a2cbcdba0a493e1d4461eeb">plan_route_action_client::parseWaypoints</a> (const std::vector&lt; std::string &gt; &amp;waypoints_param, std::vector&lt; double &gt; &amp;waypoint_wait_times, const rclcpp::Logger &amp;logger)</td></tr>
-<tr class="memdesc:a25e3adc12a2cbcdba0a493e1d4461eeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses WGS84 waypoints from "&lt;LATITUDE&gt;,&lt;LONGITUDE&gt;[,&lt;WAIT_TIME_S&gt;]" strings.  <br /></td></tr>
-<tr class="separator:a25e3adc12a2cbcdba0a493e1d4461eeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
 <tr class="memdesc:a0ddf1224851353fc92bfbff6f499fa97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the ROS node.  <br /></td></tr>
 <tr class="separator:a0ddf1224851353fc92bfbff6f499fa97"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -162,14 +160,14 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>process exit code </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plan__route__action__client_8cpp_source.html#l00648">648</a> of file <a class="el" href="plan__route__action__client_8cpp_source.html">plan_route_action_client.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  648</span>                                 {</div>
-<div class="line"><span class="lineno">  649</span>  rclcpp::init(argc, argv);</div>
-<div class="line"><span class="lineno">  650</span>  rclcpp::spin(std::make_shared&lt;plan_route_action_client::PlanRouteActionClient&gt;());</div>
-<div class="line"><span class="lineno">  651</span>  rclcpp::shutdown();</div>
-<div class="line"><span class="lineno">  652</span> </div>
-<div class="line"><span class="lineno">  653</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  654</span>}</div>
+<p class="definition">Definition at line <a class="el" href="plan__route__action__client_8cpp_source.html#l00829">829</a> of file <a class="el" href="plan__route__action__client_8cpp_source.html">plan_route_action_client.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  829</span>                                 {</div>
+<div class="line"><span class="lineno">  830</span>  rclcpp::init(argc, argv);</div>
+<div class="line"><span class="lineno">  831</span>  rclcpp::spin(std::make_shared&lt;plan_route_action_client::PlanRouteActionClient&gt;());</div>
+<div class="line"><span class="lineno">  832</span>  rclcpp::shutdown();</div>
+<div class="line"><span class="lineno">  833</span> </div>
+<div class="line"><span class="lineno">  834</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  835</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

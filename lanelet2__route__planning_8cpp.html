@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.1.0</span>
+   <div id="projectname">lanelet2_route_planning<span id="projectnumber">&#160;v2.2.0</span>
    </div>
   </td>
  </tr>
@@ -108,7 +108,9 @@ $(function(){initNavTree('lanelet2__route__planning_8cpp.html',''); initResizabl
 <code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;thread&gt;</code><br />
 <code>#include &lt;tuple&gt;</code><br />
+<code>#include &lt;unordered_set&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;lanelet2_core/LaneletMap.h&gt;</code><br />
 <code>#include &lt;lanelet2_routing/RoutingGraph.h&gt;</code><br />
 <code>#include &lt;omp.h&gt;</code><br />
 <code>#include &lt;geometry_msgs/msg/point_stamped.hpp&gt;</code><br />
@@ -165,14 +167,14 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>process exit code </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="lanelet2__route__planning_8cpp_source.html#l01108">1108</a> of file <a class="el" href="lanelet2__route__planning_8cpp_source.html">lanelet2_route_planning.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno"> 1108</span>                                 {</div>
-<div class="line"><span class="lineno"> 1109</span>  rclcpp::init(argc, argv);</div>
-<div class="line"><span class="lineno"> 1110</span>  rclcpp::spin(std::make_shared&lt;lanelet2_route_planning::Lanelet2RoutePlanning&gt;());</div>
-<div class="line"><span class="lineno"> 1111</span>  rclcpp::shutdown();</div>
-<div class="line"><span class="lineno"> 1112</span> </div>
-<div class="line"><span class="lineno"> 1113</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno"> 1114</span>}</div>
+<p class="definition">Definition at line <a class="el" href="lanelet2__route__planning_8cpp_source.html#l01174">1174</a> of file <a class="el" href="lanelet2__route__planning_8cpp_source.html">lanelet2_route_planning.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno"> 1174</span>                                 {</div>
+<div class="line"><span class="lineno"> 1175</span>  rclcpp::init(argc, argv);</div>
+<div class="line"><span class="lineno"> 1176</span>  rclcpp::spin(std::make_shared&lt;lanelet2_route_planning::Lanelet2RoutePlanning&gt;());</div>
+<div class="line"><span class="lineno"> 1177</span>  rclcpp::shutdown();</div>
+<div class="line"><span class="lineno"> 1178</span> </div>
+<div class="line"><span class="lineno"> 1179</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno"> 1180</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
