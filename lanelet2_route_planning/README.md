@@ -83,17 +83,3 @@ flowchart LR
 | `params` | `os.path.join(get_package_share_directory("lanelet2_route_planning"), "config", "params.yml")` | path to parameter file |
 | `log_level` | `"info"` | ROS logging level (debug, info, warn, error, fatal) |
 | `use_sim_time` | `"false"` | use simulation clock |
-
-### [`lanelet2_route_planning_with_action_client_launch.py`](launch/lanelet2_route_planning_with_action_client_launch.py)
-
-| Argument | Default | Description |
-| --- | --- | --- |
-| `ego_data_topic` | `"~/ego_data"` | ego data topic |
-| `route_topic` | `"~/route"` | planned route topic |
-| `global_route_topic` | `"~/global_route"` | global reference line topic |
-| `diagnostics_topic` | `"/diagnostics"` | diagnostics topic |
-| `name` | `"lanelet2_route_planning"` | node name |
-| `namespace` | `""` | node namespace |
-| `params` | `os.path.join(get_package_share_directory("lanelet2_route_planning"), "config", "params.yml")` | path to parameter file |
-| `log_level` | `"info"` | ROS logging level (debug, info, warn, error, fatal) |
-| `use_sim_time` | `"false"` | use simulation clock |
