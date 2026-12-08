@@ -6,8 +6,10 @@
 #include <limits>
 #include <thread>
 #include <tuple>
+#include <unordered_set>
 #include <utility>
 
+#include <lanelet2_core/LaneletMap.h>
 #include <lanelet2_routing/RoutingGraph.h>
 #include <omp.h>
 #include <geometry_msgs/msg/point_stamped.hpp>
@@ -448,7 +450,7 @@ rclcpp_action::GoalResponse Lanelet2RoutePlanning::actionHandleGoal(
 
   // plan route
   auto t0 = std::chrono::steady_clock::now();
-  bool success = this->planRoute(destination, intermediate_destinations);
+  bool success = this->planRoute(destination, intermediate_destinations, goal->excluded_destinations);
   auto t1 = std::chrono::steady_clock::now();
   auto dt = std::chrono::duration_cast<std::chrono::duration<double>>(t1 - t0).count();
   if (!success) {
@@ -584,63 +586,55 @@ void Lanelet2RoutePlanning::actionExecute(
   }
 }
 
+std::optional<geometry_msgs::msg::Point> Lanelet2RoutePlanning::transformRoutePointToMap(
+    const geometry_msgs::msg::PointStamped& point, const char* description) {
+  if (point.header.frame_id == ll2_interface_->map_frame_id_) return point.point;
+  try {
+    return tf_buffer_->transform(point, ll2_interface_->map_frame_id_, tf2::durationFromSec(transform_timeout_)).point;
+  } catch (const tf2::TransformException& ex) {
+    std::stringstream ss;
+    ss << "Could not transform " << description << " from frame '" << point.header.frame_id << "' to frame '"
+       << ll2_interface_->map_frame_id_ << "': " << ex.what();
+    RCLCPP_ERROR_STREAM(this->get_logger(), ss.str());
+    std::scoped_lock lock(health_kv_mutex_);
+    health_kv_["latest_error"] = ss.str();
+    return std::nullopt;
+  }
+}
+
 bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& destination,
-                                      const std::vector<geometry_msgs::msg::PointStamped>& intermediate_destinations) {
+                                      const std::vector<geometry_msgs::msg::PointStamped>& intermediate_destinations,
+                                      const std::vector<geometry_msgs::msg::PointStamped>& excluded_destinations) {
   if (!this->checkMap(false)) {
     RCLCPP_ERROR(this->get_logger(), "Cannot plan route, map not loaded by '%s'", ll2_map_server_name_.c_str());
     return false;
   }
 
-  // transform destination to map frame
-  geometry_msgs::msg::PointStamped destination_map_stamped;
-  if (destination.header.frame_id != ll2_interface_->map_frame_id_) {
-    try {
-      destination_map_stamped =
-          tf_buffer_->transform(destination, ll2_interface_->map_frame_id_, tf2::durationFromSec(transform_timeout_));
-    } catch (tf2::TransformException& ex) {
-      std::stringstream ss;
-      ss << "Could not transform destination from frame '" << destination.header.frame_id << "' to frame '"
-         << ll2_interface_->map_frame_id_ << "': " << ex.what();
-      RCLCPP_ERROR_STREAM(this->get_logger(), ss.str());
-      {
-        std::scoped_lock lock(health_kv_mutex_);
-        health_kv_["latest_error"] = ss.str();
-      }
-      return false;
-    }
-  } else {
-    destination_map_stamped = destination;
-  }
-  geometry_msgs::msg::Point& destination_map = destination_map_stamped.point;
+  const auto destination_in_map = transformRoutePointToMap(destination, "destination");
+  if (!destination_in_map) return false;
+  const auto& destination_map = *destination_in_map;
 
-  // transform intermediate destinations to map frame
   std::vector<geometry_msgs::msg::Point> intermediate_destinations_map;
   for (const auto& intermediate : intermediate_destinations) {
-    geometry_msgs::msg::PointStamped intermediate_map_stamped;
-    if (intermediate.header.frame_id != ll2_interface_->map_frame_id_) {
-      try {
-        intermediate_map_stamped =
-            tf_buffer_->transform(intermediate, ll2_interface_->map_frame_id_, tf2::durationFromSec(transform_timeout_));
-      } catch (tf2::TransformException& ex) {
-        std::stringstream ss;
-        ss << "Could not transform intermediate destination from frame '" << intermediate.header.frame_id << "' to frame '"
-           << ll2_interface_->map_frame_id_ << "': " << ex.what();
-        RCLCPP_ERROR_STREAM(this->get_logger(), ss.str());
-        {
-          std::scoped_lock lock(health_kv_mutex_);
-          health_kv_["latest_error"] = ss.str();
-        }
-        return false;
-      }
-      intermediate_destinations_map.push_back(intermediate_map_stamped.point);
-    } else {
-      intermediate_destinations_map.push_back(intermediate.point);
-    }
+    const auto point = transformRoutePointToMap(intermediate, "intermediate destination");
+    if (!point) return false;
+    intermediate_destinations_map.push_back(*point);
   }
 
-  // get map and traffic rules
-  lanelet::LaneletMapConstPtr map = ll2_interface_->getMapPtr();
-  lanelet::traffic_rules::TrafficRulesPtr traffic_rules = getTrafficRules();
+  const auto map = ll2_interface_->getMapPtr();
+  const auto traffic_rules = getTrafficRules();
+  std::unordered_set<lanelet::Id> excluded_lanelets;
+  for (const auto& excluded : excluded_destinations) {
+    const auto point = transformRoutePointToMap(excluded, "excluded destination");
+    if (!point) return false;
+    const auto position = toEigen2d(*point);
+    const auto lane = position.allFinite() ? laneletAtPoint(position, map) : std::nullopt;
+    if (!lane) {
+      RCLCPP_ERROR(this->get_logger(), "Could not match an excluded destination to a lanelet");
+      return false;
+    }
+    excluded_lanelets.insert(lane->id());
+  }
 
   // check validity of ego data
   const double timeout_ego_data = 1.0;
@@ -712,17 +706,47 @@ bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& de
     }
   }
 
+  lanelet::routing::RoutingGraphUPtr filtered_graph;
+  if (!excluded_lanelets.empty()) {
+    bool intermediate_excluded = false;
+    for (const auto& lane : intermediate_destination_lls) {
+      if (excluded_lanelets.count(lane.id()) != 0U) {
+        intermediate_excluded = true;
+        break;
+      }
+    }
+    if (excluded_lanelets.count(ego_ll.id()) != 0U || excluded_lanelets.count(destination_ll.id()) != 0U ||
+        intermediate_excluded) {
+      RCLCPP_ERROR(this->get_logger(), "An excluded lanelet contains the vehicle, a waypoint, or the destination");
+      return false;
+    }
+
+    lanelet::ConstLanelets allowed_lanelets;
+    allowed_lanelets.reserve(map->laneletLayer.size() - excluded_lanelets.size());
+    for (const auto& lane : map->laneletLayer) {
+      if (excluded_lanelets.count(lane.id()) == 0U) allowed_lanelets.push_back(lane);
+    }
+    try {
+      const auto submap = lanelet::utils::createConstSubmap(allowed_lanelets, {});
+      filtered_graph = lanelet::routing::RoutingGraph::build(*submap, *traffic_rules);
+    } catch (const std::exception& ex) {
+      RCLCPP_ERROR(this->get_logger(), "Could not build routing graph with excluded lanelets: %s", ex.what());
+      return false;
+    }
+  }
+  const auto& routing_graph = filtered_graph ? filtered_graph : vehicle_routing_graph_.graph;
+
   // undershoot/overshoot route endpoints to enable context before start position and behind destination
-  lanelet::ConstLanelet undershot_ego_ll = followLaneletsAlongRoutingGraph(vehicle_routing_graph_.graph, ego_ll, ego_ll_position,
-                                                                           -std::abs(route_undershoot_distance_));
-  lanelet::ConstLanelet overshot_destination_ll = followLaneletsAlongRoutingGraph(
-      vehicle_routing_graph_.graph, destination_ll, destination_ll_position, route_overshoot_distance_);
+  lanelet::ConstLanelet undershot_ego_ll =
+      followLaneletsAlongRoutingGraph(routing_graph, ego_ll, ego_ll_position, -std::abs(route_undershoot_distance_));
+  lanelet::ConstLanelet overshot_destination_ll =
+      followLaneletsAlongRoutingGraph(routing_graph, destination_ll, destination_ll_position, route_overshoot_distance_);
 
   // compute route from start to destination along intermediate destinations
   std::vector<lanelet::ConstLanelet> route_lanelets = {undershot_ego_ll};
   route_lanelets.insert(route_lanelets.end(), intermediate_destination_lls.begin(), intermediate_destination_lls.end());
   route_lanelets.push_back(overshot_destination_ll);
-  std::optional<lanelet::routing::Route> planned_route = getRoute(vehicle_routing_graph_.graph, route_lanelets);
+  std::optional<lanelet::routing::Route> planned_route = getRoute(routing_graph, route_lanelets);
 
   if (planned_route) {
     starting_point_ = egoPosition(latest_ego_data_);
@@ -730,10 +754,20 @@ bool Lanelet2RoutePlanning::planRoute(const geometry_msgs::msg::PointStamped& de
     intermediate_destinations_ = intermediate_destinations_on_route;
     intermediate_destination_lls_ = intermediate_destination_lls;
     latest_route_ = std::move(*planned_route);
+    filtered_route_graph_ = std::move(filtered_graph);
+    if (!excluded_lanelets.empty()) {
+      std::vector<lanelet::Id> ids(excluded_lanelets.begin(), excluded_lanelets.end());
+      std::sort(ids.begin(), ids.end());
+      std::stringstream message;
+      message << "Planned route avoiding " << ids.size() << " excluded lanelet(s):";
+      for (const auto id : ids) message << ' ' << id;
+      RCLCPP_INFO_STREAM(this->get_logger(), message.str());
+    }
     return true;
   } else {
     std::stringstream ss;
     ss << "Failed to plan route from lanelet " << ego_ll.id() << " to lanelet " << destination_ll.id();
+    if (!excluded_lanelets.empty()) ss << " while avoiding excluded lanelets";
     RCLCPP_ERROR_STREAM(this->get_logger(), ss.str());
     {
       std::scoped_lock lock(health_kv_mutex_);
@@ -910,6 +944,7 @@ void Lanelet2RoutePlanning::buildEnrichedRouteMessage() {
   latest_suggested_turn_signal_distance_ahead_by_route_element_by_lane_element_ =
       std::vector<std::vector<int>>(route_elements.size());
   const lanelet::routing::LaneletPath shortest_path = latest_route_.shortestPath();
+  const auto& routing_graph = filtered_route_graph_ ? filtered_route_graph_ : vehicle_routing_graph_.graph;
 
 // parallelize independent geometry, map, and regulatory-element extraction per local route element
 #pragma omp parallel for
@@ -945,10 +980,8 @@ void Lanelet2RoutePlanning::buildEnrichedRouteMessage() {
     Eigen::Vector2d next_point_for_projection = changes_lane_to_next_point ? point : next_point;
 
     // get adjacent lanelets
-    std::vector<lanelet::ConstLanelet> adjacent_left_lanelets =
-        adjacentLeftOrRightLanelets(lanelet, vehicle_routing_graph_.graph, true);
-    std::vector<lanelet::ConstLanelet> adjacent_right_lanelets =
-        adjacentLeftOrRightLanelets(lanelet, vehicle_routing_graph_.graph, false);
+    std::vector<lanelet::ConstLanelet> adjacent_left_lanelets = adjacentLeftOrRightLanelets(lanelet, routing_graph, true);
+    std::vector<lanelet::ConstLanelet> adjacent_right_lanelets = adjacentLeftOrRightLanelets(lanelet, routing_graph, false);
     const int suggested_lane_idx = static_cast<int>(adjacent_left_lanelets.size());
     const int n_lanes = static_cast<int>(adjacent_left_lanelets.size() + 1 + adjacent_right_lanelets.size());
     if (latest_suggested_turn_signal_distance_ahead_by_route_element_by_lane_element_[c].empty()) {
@@ -969,7 +1002,7 @@ void Lanelet2RoutePlanning::buildEnrichedRouteMessage() {
         (global_c + 1 < full_route_elements.size()) ? shortest_path[latest_lanelet_idx_by_reference_line_point_idx_[global_c + 1]]
                                                     : lanelet;
     int following_lane_idx_offset = 0;
-    if (auto result = computeFollowingLaneIdxOffset(lanelet, lanelet_of_next_point, vehicle_routing_graph_.graph)) {
+    if (auto result = computeFollowingLaneIdxOffset(lanelet, lanelet_of_next_point, routing_graph)) {
       following_lane_idx_offset = *result;
     } else {
       RCLCPP_ERROR(this->get_logger(),

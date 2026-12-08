@@ -262,6 +262,9 @@ class PlanRouteActionClient : public rclcpp::Node {
    */
   std::vector<double> waypoint_altitudes_;
 
+  /** @brief Map points marking lanelets to exclude from every goal of the current route. */
+  std::vector<geometry_msgs::msg::PointStamped> excluded_destinations_;
+
   /**
    * @brief Index of next waypoint to follow
    */
